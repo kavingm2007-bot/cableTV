@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartCable – Welcome</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#14181f;--mut:#667085;--line:#e4e7ee;--pri:#4f46e5;--on:#fff;--soft:#eef0ff;--ok:#12805c;--okbg:#e3f6ee;--warn:#b54708;--warnbg:#fff1e0;--fs:15px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#eef1f6;--mut:#9aa3b2;--line:#2a303c;--soft:#232650;--ok:#4cd4a0;--okbg:#10382b;--warn:#ffb067;--warnbg:#3b2810}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#eef1f6;--mut:#9aa3b2;--line:#2a303c;--soft:#232650;--ok:#4cd4a0;--okbg:#10382b;--warn:#ffb067;--warnbg:#3b2810}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:6}
+.brand{font-weight:800}.brand span{color:var(--pri)}
+.sec{max-width:980px;margin:0 auto;padding:28px 14px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:0 0 4px}.mut{color:var(--mut);font-size:.9em}
+.hero{background:linear-gradient(135deg,var(--pri),#7c3aed);color:#fff;border-radius:18px;padding:26px 18px;margin:14px}
+.hero p{opacity:.92;margin:0 0 16px}
+.btn{border:0;background:var(--pri);color:var(--on);padding:11px 16px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}
+.btn.w{background:#fff;color:#4f46e5}.btn.g{background:var(--soft);color:var(--pri)}.btn.full{width:100%}
+.grid{display:grid;gap:12px;margin-top:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:var(--soft);color:var(--pri);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.9em}
+.price{font-size:28px;font-weight:800}.price small{font-size:13px;color:var(--mut);font-weight:500}
+.plan.pop{border:2px solid var(--pri)}ul{padding-left:18px;margin:8px 0}li{margin:3px 0}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+label.ex{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.step{display:flex;gap:10px;padding:8px 0}.step b{background:var(--pri);color:var(--on);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.note{background:var(--warnbg);color:var(--warn);padding:8px 10px;border-radius:8px;font-size:.88em;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}.sheet{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:18px}}
+input,select{width:100%;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit}
+input[type=checkbox]{width:auto;margin:0}input[type=color]{padding:2px;height:40px}
+.seg{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;color:var(--mut);padding:8px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}.seg button.on{background:var(--pri);color:var(--on)}
+.err{color:#b42318;font-size:.85em;margin:-6px 0 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:30}.toast.show{opacity:1}
+footer{text-align:center;color:var(--mut);padding:24px 14px 40px;font-size:.85em}
+.pw{position:relative}.pw input{padding-right:64px}.pw button{position:absolute;right:6px;top:8px;border:0;background:var(--soft);color:var(--pri);padding:5px 9px;border-radius:8px;font:inherit;font-size:.8em;font-weight:700;cursor:pointer}.lnk{color:var(--pri);font-weight:600;cursor:pointer;text-decoration:none}
+details.inst{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:4px 0 12px}details.inst summary{font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="fileWarn" style="display:none;background:#b42318;color:#fff;padding:10px 14px;font-weight:700;text-align:center">Sign-in will not work from a file. Run <code>node backend/server.js</code> (or double-click start.bat), then open <a href="http://localhost:3000" style="color:#fff">http://localhost:3000</a></div>
+<nav>
+  <div class="brand">Smart<span>Cable</span></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+    <button class="btn g" onclick="openM('set')">⚙ Settings</button>
+    <button class="btn g" onclick="openM('login')">Sign in</button>
+    <button class="btn" onclick="openM('reg')">Create account</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Cable TV &amp; Broadband,<br>made simple.</h1>
+  <p>1,000+ channels, fast Wi-Fi and one easy monthly bill. Browse everything freely; sign in only when you want to apply.</p>
+  <button class="btn w" onclick="openM('reg')">Create account</button>
+  <button class="btn w" style="background:transparent;color:#fff;border:1px solid #fff" onclick="go('plans')">See plans ↓</button>
+</div>
+
+<div class="sec" id="services">
+  <h2>Our services</h2><div class="mut">Pick a category to explore</div>
+  <div class="grid g2">
+    <div class="card"><h2>📺 Cable TV</h2><div class="mut">1,000 channels in 10 categories. Start with a plan and add extra channels any time.</div></div>
+    <div class="card"><h2>📶 Broadband Wi-Fi</h2><div class="mut">Home internet from 30 to 200 Mbps. Cable TV and Wi-Fi are managed separately on one account.</div></div>
+  </div>
+  <h2 style="margin-top:22px">Channel categories</h2>
+  <div class="chips" id="cats"></div>
+</div>
+
+<div class="sec" id="plans">
+  <h2>Cable TV plans</h2><div class="mut">Catalogue: 1,000 channels. Sample plans for preview.</div>
+  <div class="grid g4" id="planGrid"></div>
+  <div class="card" style="margin-top:14px">
+    <h2>Add extra channels</h2><div class="mut">Choose extras on top of your plan. Each channel has its own price; you are never charged for a channel already in your plan.</div>
+    <select id="planSel" onchange="calc()"></select>
+    <div id="extras"></div>
+    <div class="row"><span>Extra channels selected</span><b id="xc">0</b></div>
+    <div class="row"><span>Extra channels total</span><b id="xt">₹0</b></div>
+    <div class="row"><b>Monthly total</b><b id="tot">₹200</b></div>
+    <div class="note">Sample prices. Final channel prices follow the limits the admin sets under applicable TRAI rules.</div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" onclick="need('apply for a plan')">Apply for this plan</button><button class="btn g" onclick="need('cancel your plan')">Cancel plan</button></div>
+  </div>
+</div>
+
+<div class="sec" id="wifi">
+  <h2>Wi-Fi plans</h2><div class="mut">Speed and monthly data. Sample values for preview.</div>
+  <div class="grid g4" id="wifiGrid"></div>
+</div>
+
+<div class="sec" id="billing">
+  <h2>How billing works</h2>
+  <div class="card">
+    <div class="step"><b>1</b><div>Bill is generated on the <b>1st</b> of every month. Pay between the <b>1st and 5th</b>.</div></div>
+    <div class="step"><b>2</b><div>Due date is <b>10 days</b> after the bill date.</div></div>
+    <div class="step"><b>3</b><div>A reminder goes out <b>one day before</b> the due date to the customer, admin and assigned staff.</div></div>
+    <div class="step"><b>4</b><div>Not paid? An <b>overdue notice</b> goes to all three, then a <b>warning</b>, plus an SMS and a customer-care call to the customer.</div></div>
+    <div class="step"><b>5</b><div>Unpaid amounts carry forward to the next bill.</div></div>
+  </div>
+</div>
+
+<div class="sec" id="how">
+  <h2>How to get connected</h2>
+  <div class="card">
+    <div class="step"><b>1</b><div>Create an account and submit the form (name, mobile, email, address, service).</div></div>
+    <div class="step"><b>2</b><div>Admin and staff are notified, contact you, and the admin approves.</div></div>
+    <div class="step"><b>3</b><div>After approval the payment option appears for you.</div></div>
+    <div class="step"><b>4</b><div>After payment, installation is scheduled and done. Your service then goes Active.</div></div>
+  </div>
+</div>
+<div class="sec"><h2>Check my registration</h2><div class="card">
+<div class="mut" style="margin-bottom:8px">Enter the mobile number you registered with to see whether you are approved.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="chkM" inputmode="numeric" maxlength="10" placeholder="Mobile number" style="flex:1;min-width:160px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit"><button class="btn" style="width:auto" onclick="checkReg()">Check status</button></div>
+<div id="chkOut" class="mut" style="margin-top:10px"></div></div></div>
+<footer>Preview only – sample data, not connected to the backend yet.</footer>
+
+<!-- LOGIN -->
+<div class="modal" id="login" onclick="if(event.target===this)closeM('login')"><div class="sheet">
+  <h2>Sign in</h2>
+  <div class="seg" id="roleSeg"><button data-r="Customer" class="on">Customer</button><button data-r="Staff">Staff</button><button data-r="Admin">Admin</button></div>
+  <label>Username</label><input id="lu" autocomplete="username" autocapitalize="none">
+  <label>Password</label><div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" onclick="tp('lp',this)">Show</button></div>
+  <div style="margin:-4px 0 10px"><a class="lnk" onclick="openForgot()">Forgot password?</a></div>
+  <div class="mut" id="roleNote" style="margin-bottom:10px">New here? <a href="#" onclick="closeM('login');openM('reg');return false">Create account</a></div>
+  <div class="err" id="le"></div>
+  <button class="btn full" onclick="doLogin()">Sign in</button>
+</div></div>
+
+<!-- FORGOT PASSWORD -->
+<div class="modal" id="fg" onclick="if(event.target===this)closeM('fg')"><div class="sheet">
+  <h2>Forgot password</h2><div class="mut" id="fgNote" style="margin-bottom:10px"></div>
+  <label>Username</label><input id="fu" autocapitalize="none">
+  <div id="fgC"><label>Registered mobile number</label><input id="fm" inputmode="numeric" maxlength="10"><label>Registered email</label><input id="fe" type="email"></div>
+  <div id="fgA" style="display:none"><label>Recovery code</label><input id="fr" autocapitalize="characters"></div>
+  <label>New password (min 8 characters)</label><div class="pw"><input id="fp" type="password"><button type="button" onclick="tp('fp',this)">Show</button></div>
+  <div class="err" id="fe2"></div>
+  <button class="btn full" onclick="doForgot()">Reset password</button>
+</div></div>
+
+<!-- REGISTER -->
+<div class="modal" id="reg" onclick="if(event.target===this)closeM('reg')"><div class="sheet">
+  <h2>Create customer account</h2><div class="mut" style="margin-bottom:10px">Only customers can register here. Staff accounts are created by the admin.</div>
+  <form id="rf" onsubmit="return doReg(event)" novalidate>
+  <label>Full name</label><input name="name">
+  <div class="two"><div><label>Mobile</label><input name="mobile" inputmode="numeric" maxlength="10"></div><div><label>Email</label><input name="email" type="email"></div></div>
+  <label>Username</label><input name="username" autocapitalize="none" autocomplete="username" placeholder="e.g. ravi.kumar">
+  <label>Password (min 8 characters)</label><div class="pw"><input name="pw" id="rpw" type="password" autocomplete="new-password"><button type="button" onclick="tp('rpw',this)">Show</button></div>
+  <div class="two"><div><label>House no.</label><input name="house"></div><div><label>Street</label><input name="street"></div></div>
+  <div class="two"><div><label>Area / village</label><input name="area"></div><div><label>City</label><input name="city"></div></div>
+  <div class="two"><div><label>District</label><input name="dist"></div><div><label>PIN code</label><input name="pin" inputmode="numeric" maxlength="6"></div></div>
+  <details class="inst"><summary>Installation (optional)</summary>
+  <div class="mut" style="margin:6px 0">Skip this to just create the account. The admin and staff are told only when you fill in installation details (now, or later from your dashboard).</div>
+  <label>Installation address</label><input name="addr"><label>Landmark</label><input name="lm">
+  <div class="two"><div><label>Service</label><select name="svc"><option>Cable TV</option><option>Wi-Fi</option><option>Both</option></select></div><div><label>Contact via</label><select name="cm"><option>Phone call</option><option>WhatsApp</option><option>SMS</option><option>Email</option></select></div></div></details>
+  <div class="err" id="re"></div>
+  <button class="btn full" type="submit">Create account</button></form>
+</div></div>
+
+<!-- SETTINGS -->
+<div class="modal" id="set" onclick="if(event.target===this)closeM('set')"><div class="sheet">
+  <h2>Settings</h2>
+  <label>Profile name</label><input id="pn" placeholder="Your name">
+  <label>Accent colour</label><input type="color" id="ac" value="#4f46e5" oninput="document.documentElement.style.setProperty('--pri',this.value)">
+  <label>Theme</label><select id="th" onchange="document.documentElement.setAttribute('data-theme',this.value)"><option value="light">Light</option><option value="dark">Dark</option></select>
+  <label>Text size</label><select onchange="document.documentElement.style.setProperty('--fs',this.value)"><option value="15px">Normal</option><option value="17px">Large</option><option value="19px">Extra large</option></select>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ap"> Enable AutoPay (UPI mandate)</label>
+  <label style="margin-top:10px;display:block">UPI AutoPay validity</label>
+  <select id="ud"><option>30 days</option><option>90 days</option><option selected>180 days</option><option>365 days</option></select>
+  <button class="btn full" onclick="toast('Demo: settings are not saved yet');closeM('set')">Done</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+if(location.protocol=='file:')document.getElementById('fileWarn').style.display='block';
+var money=function(n){return '₹'+n.toLocaleString('en-IN')};
+var CATS=[['Tamil',140],['English',110],['Hindi',160],['Sports',60],['News',120],['Movies',90],['Entertainment',130],['Kids',50],['Music',70],['Others',70]];
+$('cats').innerHTML=CATS.map(function(c){return '<span class="chip">'+c[0]+' · '+c[1]+'</span>'}).join('');
+var PLANS=[['Basic',200,150,['150+ channels','All 10 categories','Add extras anytime']],['Standard',400,300,['300 channels','HD news &amp; movies','Add extras anytime']],['Premium',800,600,['600 channels','Sports &amp; HD bouquets','Add extras anytime']],['Ultimate',1000,1000,['All 1,000 channels','Every category','Best value']]];
+$('planGrid').innerHTML=PLANS.map(function(p,i){return '<div class="card plan'+(i==1?' pop':'')+'"><b>'+p[0]+'</b><div class="price">'+money(p[1])+'<small> /month</small></div><ul>'+p[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="btn full g" onclick="pick('+i+')">Choose</button></div>'}).join('');
+$('planSel').innerHTML=PLANS.map(function(p,i){return '<option value="'+i+'">'+p[0]+' – '+money(p[1])+' ('+p[2]+' channels)</option>'}).join('');
+var EX=[['Star Sports 2 HD',12],['Zee Tamil HD',8],['Cartoon Network',4],['Sun Music',3],['HBO HD',9],['Discovery HD',6],['Colors Hindi',5],['Pogo',3],['NDTV 24x7',4],['Vijay Super',3]];
+$('extras').innerHTML=EX.map(function(e,i){return '<label class="ex"><span><input type="checkbox" data-i="'+i+'" onchange="calc()"> '+e[0]+'</span><b>'+money(e[1])+'</b></label>'}).join('');
+function calc(){var base=PLANS[+$('planSel').value][1],n=0,s=0;document.querySelectorAll('#extras input:checked').forEach(function(c){n++;s+=EX[+c.dataset.i][1]});
+ $('xc').textContent=n;$('xt').textContent=money(s);$('tot').textContent=money(base+s)}
+function pick(i){$('planSel').value=i;calc();go('plans');$('planSel').scrollIntoView({block:'center'})}
+var WIFI=[[30,399,'300 GB'],[50,499,'600 GB'],[100,699,'1,500 GB'],[200,999,'Unlimited']];
+$('wifiGrid').innerHTML=WIFI.map(function(w){return '<div class="card"><b>'+w[0]+' Mbps</b><div class="price">'+money(w[1])+'<small> /month</small></div><div class="mut">Data: '+w[2]+'</div><button class="btn full g" style="margin-top:10px" onclick="need(\'apply for Wi-Fi\')">Apply</button></div>'}).join('');
+function go(id){$(id).scrollIntoView()}
+function openM(i){$(i).classList.add('on')}function closeM(i){$(i).classList.remove('on')}
+function need(a){toast('Please sign in or create an account to '+a);openM('login')}
+var t;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(t);t=setTimeout(function(){e.classList.remove('show')},2400)}
+var role='Customer';
+document.querySelectorAll('#roleSeg button').forEach(function(b){b.onclick=function(){role=b.dataset.r;
+ document.querySelectorAll('#roleSeg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ $('roleNote').innerHTML=role=='Customer'?'New here? <a href="#" onclick="closeM(\'login\');openM(\'reg\');return false">Create account</a>':role=='Staff'?'Staff accounts are created by the admin.':'Admin access is provisioned securely on the server.'}});
+function tp(id,b){var i=$(id),h=i.type=='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show'}
+function api(u,o){return fetch('/api/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.text().then(function(x){var j;try{j=JSON.parse(x)}catch(e){j={error:'The server gave an unexpected reply (HTTP '+r.status+'). The API is not running on this site.'}}j.status=r.status;return j})}).catch(function(){return {error:'Cannot reach the server. Run node backend/server.js (or double-click start.bat) and open http://localhost:3000'}})}
+function doLogin(){var le=$('le');le.textContent='';
+ if(!$('lu').value.trim()||!$('lp').value){le.textContent='Enter your username and password.';return}
+ api('login',{role:role,username:$('lu').value,password:$('lp').value}).then(function(j){
+  if(j.ok){$('lp').value='';location.href='cabletv-preview.html'}else le.textContent=j.error||'Sign-in failed.'})}
+function openForgot(){var a=role=='Admin';if(role=='Staff'){toast('Staff: ask the admin to reset your password');return}
+ $('fgC').style.display=a?'none':'';$('fgA').style.display=a?'':'none';$('fu').value=$('lu').value;$('fe2').textContent='';
+ $('fgNote').textContent=a?'Enter the admin username and the recovery code kept on the server.':'Enter your username with the mobile number and email you registered with.';
+ closeM('login');openM('fg')}
+function doForgot(){var a=role=='Admin',e=$('fe2');e.textContent='';
+ api('forgot',{role:role,username:$('fu').value,proof:a?$('fr').value:$('fm').value,email:$('fe').value,newPassword:$('fp').value}).then(function(j){
+  if(j.ok){['fp','fr','fm','fe'].forEach(function(i){$(i).value=''});closeM('fg');toast('Password changed. Sign in with the new password.');openM('login')}else e.textContent=j.error||'Could not reset.'})}
+function doReg(e){e.preventDefault();var f=$('rf').elements,m=[];
+ ['name','mobile','email','username','pw','house','street','area','city','dist','pin'].forEach(function(k){if(!f[k].value.trim())m.push(k)});
+ var er='';if(m.length)er='Please fill all required fields.';else if(!/^[6-9]\d{9}$/.test(f.mobile.value))er='Enter a valid 10-digit mobile number.';
+ else if(!/^\S+@\S+\.\S+$/.test(f.email.value))er='Enter a valid email.';else if(f.pw.value.length<8)er='Password must be at least 8 characters.';
+ else if(!/^[1-9]\d{5}$/.test(f.pin.value))er='Enter a valid 6-digit PIN code.';
+ $('re').textContent=er;if(er)return false;
+ var ad=[f.house.value,f.street.value,f.area.value,f.city.value,f.dist.value,f.pin.value].map(function(x){return x.trim()}).filter(Boolean).join(', ');
+ api('register',{username:f.username.value,password:f.pw.value,name:f.name.value,mobile:f.mobile.value,email:f.email.value,ad:ad,ar:f.area.value}).then(function(j){
+  if(!j.ok){$('re').textContent=j.error||'Could not create the account.';return}
+  // Creating an account tells nobody. Admin and area staff hear only when installation details are given.
+  var inst=f.addr.value.trim();if(inst)saveReg(f);
+  var u=f.username.value.trim().toLowerCase();$('rf').reset();closeM('reg');$('lu').value=u;
+  toast(inst?'Account created. Installation request sent – pending admin approval.':'Account created. Sign in to continue.');openM('login')});
+ return false}
+var REG_KEY='cabletv.regs',TMAP={'Cable TV':'C','Wi-Fi':'W','Both':'B'};
+function loadRegs(){try{return JSON.parse(localStorage.getItem(REG_KEY)||'[]')}catch(e){return []}}
+function saveRegs(a){try{localStorage.setItem(REG_KEY,JSON.stringify(a))}catch(e){}}
+function saveReg(f){var a=loadRegs(),n=2101+a.length,area=f.area.value.trim();
+ a.push({id:'REG-'+Date.now(),cid:'CUST-'+n,n:f.name.value.trim(),m:f.mobile.value.trim(),e:f.email.value.trim(),
+  ad:[f.house.value,f.street.value,area,f.city.value,f.dist.value,f.pin.value].map(function(x){return x.trim()}).filter(Boolean).join(', '),
+  addr:f.addr.value.trim(),ar:area,svc:f.svc.value,t:TMAP[f.svc.value]||'C',st:'PENDING',at:new Date().toISOString().slice(0,10)});
+ saveRegs(a)}
+function checkReg(){var m=$('chkM').value.trim(),o=$('chkOut');
+ if(!/^[6-9]\d{9}$/.test(m)){o.textContent='Enter the 10-digit mobile number you registered with.';return}
+ var a=loadRegs().filter(function(r){return r.m==m});
+ if(!a.length){o.textContent='No registration found for this number.';return}
+ var r=a[a.length-1],txt={PENDING:'waiting for admin approval.',APPROVED:'approved. Next: pay the bill, then installation is scheduled.',REJECTED:'not approved'+(r.note?' – reason: '+r.note:'')+'.',ACTIVE:'installation done. Your service is active.'}[r.st]||'';
+ o.innerHTML='<b>'+r.n+'</b>: '+txt}
+calc();
+</script>
+</body>
+</html>

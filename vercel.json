@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index?r=:path*" },
+    { "source": "/", "destination": "/cabletv-welcome.html" }
+  ]
+}

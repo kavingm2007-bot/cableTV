@@ -1,0 +1,6 @@
+{
+  "name": "cabletv-platform",
+  "version": "14.2.0",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node backend/server.js" }
+}

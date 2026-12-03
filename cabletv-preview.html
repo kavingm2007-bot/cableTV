@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Cable TV &amp; Broadband – Preview</title>
+<style>
+:root{--badbg:#fde8e6;--bad:#b42318;--bg:#f4f6fb;--card:#fff;--tx:#14181f;--mut:#667085;--line:#e4e7ee;--pri:#4f46e5;--pri2:#eef0ff;--ok:#12805c;--okbg:#e3f6ee;--warn:#b54708;--warnbg:#fff1e0;--bad:#b42318;--badbg:#fde8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#eef1f6;--mut:#9aa3b2;--line:#2a303c;--pri:#8b85ff;--pri2:#232650;--ok:#4cd4a0;--okbg:#10382b;--warn:#ffb067;--warnbg:#3b2810;--bad:#ff8a80;--badbg:#401a17}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#eef1f6;--mut:#9aa3b2;--line:#2a303c;--pri:#8b85ff;--pri2:#232650;--ok:#4cd4a0;--okbg:#10382b;--warn:#ffb067;--warnbg:#3b2810;--bad:#ff8a80;--badbg:#401a17}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;font-size:17px}.brand span{color:var(--pri)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+h2{font-size:15px;margin:0 0 10px}.mut{color:var(--mut);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}.tot{font-weight:700;font-size:18px}
+.btn{width:100%;margin-top:10px;border:0;background:var(--pri);color:#fff;padding:13px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:12px}
+input[type=range]{width:100%;accent-color:var(--pri)}select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+.note{border-left:3px solid var(--pri);background:var(--pri2);padding:8px 10px;border-radius:6px;font-size:13px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+.toast.show{opacity:1}.view{display:none}.view.on{display:block}
+.pie{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pie svg{width:130px;height:130px;flex:none}.lg div{display:flex;align-items:center;gap:6px;font-size:13px;padding:2px 0}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.seg2{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.seg2 button{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:6px 10px;border-radius:99px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.seg2 button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.fld{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+.mini{border:0;border-radius:99px;padding:4px 10px;font-weight:600;font-size:12px;cursor:pointer}
+.cw .hero{background:linear-gradient(135deg,var(--pri),#7c3aed);color:#fff;border-radius:18px;padding:26px 18px;margin:16px 0 0}.cw .hero h1{font-size:28px;line-height:1.2;margin:0 0 10px}.cw .hero p{opacity:.92;margin:0 0 16px}
+.csec{padding:24px 0 4px}.cw .g4w{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cbtn{border:0;background:var(--pri);color:#fff;padding:11px 16px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}.cbtn.w{background:#fff;color:#4f46e5}.cbtn.g{background:var(--pri2);color:var(--pri)}.cbtn.f{width:100%;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:var(--pri2);color:var(--pri);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.9em}
+.price{font-size:28px;font-weight:800}.price small{font-size:13px;color:var(--mut);font-weight:500}.plan.pop{border:2px solid var(--pri)}.cw ul{padding-left:18px;margin:8px 0}.cw li{margin:3px 0}
+label.ex{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}label.ex input{width:auto;margin-right:6px}
+.step{display:flex;gap:10px;padding:8px 0}.step b{background:var(--pri);color:#fff;min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:18px}}
+.sheet h3{margin:16px 0 4px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tb{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 6px}.gear{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+.link{color:var(--pri);cursor:pointer;font-weight:600;background:none;border:0;font:inherit;padding:0}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.srch{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;width:190px;max-width:100%}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:8px}.opt{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:14px 10px;font:inherit;font-weight:600;cursor:pointer}.opt:hover{border-color:var(--pri)}
+.row.nok{border-left:4px solid var(--ok);background:var(--okbg);padding:6px 8px;border-radius:6px;margin-bottom:4px}.row.nbad{border-left:4px solid var(--bad);background:var(--badbg);padding:6px 8px;border-radius:6px;margin-bottom:4px}
+.pie svg.dn{width:150px;height:156px}
+.card.sm{padding:10px 12px;align-self:start}.card.sm h2{font-size:14px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}.card.sm .row{padding:5px 0;font-size:13px}
+.pm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:18;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.pm.on{display:flex}
+.pmb{background:var(--card);color:var(--tx);width:100%;max-width:460px;max-height:min(78vh,640px);overflow:auto;border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:pmin .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pmin{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.pmh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.pmh i{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.pmh>div{flex:1;min-width:0}.pmt{font-weight:700;font-size:16px}
+.pmx{border:0;background:var(--pri2);color:var(--pri);width:32px;height:32px;border-radius:50%;font:inherit;font-weight:700;cursor:pointer;flex:none}
+.pmb table{min-width:0;font-size:13px}.pmb th,.pmb td{padding:7px 4px}
+.pmb h3{margin:14px 0 4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.pmc{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}.pmc:last-child{border:0}
+.bdg{display:none;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:99px;background:#e5484d;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.bdg.on{display:inline-block}
+
+.dn{transform-origin:50px 46px;transform-box:view-box}
+.dn-in{animation:dn-in .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes dn-in{from{transform:rotate(-140deg) scale(.55);opacity:0}to{transform:none;opacity:1}}
+.dn .sl{transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.dn .sl:hover{filter:brightness(1.08)}
+.dn .sl.pop{animation:selpulse .6s ease-out}
+@keyframes selpulse{from{filter:brightness(1.3)}to{filter:none}}
+@media (prefers-reduced-motion:reduce){.pmb{animation:none}.dn-in,.dn .sl.pop{animation:none}.dn .sl{transition:none}}
+
+/* ===== v12: gaps, 3D, hover, background, buttons, pay sheet ===== */
+#cust.view>.grid,#cust .grid.g2{gap:8px}
+#cust .card.sm{padding:8px 12px}#cust .card.sm h2{margin-bottom:4px}
+body{background:linear-gradient(135deg,#eaf2ff,#dbe8ff 55%,#c9defd);background-attachment:fixed}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+body::before{width:46vmax;height:46vmax;left:-14vmax;top:8%;background:radial-gradient(circle,#3b82f6,transparent 65%);animation:v12a 16s ease-in-out infinite alternate}
+body::after{width:40vmax;height:40vmax;right:-12vmax;bottom:-6%;background:radial-gradient(circle,#38bdf8,transparent 65%);animation:v12b 19s ease-in-out infinite alternate}
+@keyframes v12a{to{transform:translate3d(10vw,10vh,0) scale(1.15)}}@keyframes v12b{to{transform:translate3d(-10vw,-8vh,0) scale(1.1)}}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;box-shadow:0 1px 2px rgba(20,24,31,.05),0 8px 20px -10px rgba(79,70,229,.25);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+@media (hover:hover){.card:hover{--ty:-3px;border-color:#c7c2ff;box-shadow:0 2px 4px rgba(20,24,31,.06),0 22px 38px -14px rgba(79,70,229,.45)}}
+.row{transition:background .2s}@media (hover:hover){.row:hover{background:rgba(79,70,229,.05)}}
+.btn,.cbtn{background:linear-gradient(135deg,#7a6bff,#4f46e5);box-shadow:0 5px 0 #3730a3,0 12px 22px -8px rgba(79,70,229,.6);transform:translateY(0);transition:transform .15s,box-shadow .15s,filter .2s;letter-spacing:.02em}
+@media (hover:hover){.btn:hover,.cbtn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 7px 0 #3730a3,0 16px 26px -8px rgba(79,70,229,.7)}}
+.btn:active,.cbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #3730a3,0 4px 8px -4px rgba(79,70,229,.6)}
+.btn:focus-visible,.cbtn:focus-visible,.pay-opt:focus-visible{outline:3px solid #ffb3dc;outline-offset:2px}
+.btn{margin-bottom:6px}
+.pay-sheet h3{margin:0 0 4px}.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.pay-opt{display:grid;gap:6px;justify-items:center;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pay-opt i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;font-size:18px}
+@media (hover:hover){.pay-opt:hover{transform:translateY(-3px) rotateX(6deg);box-shadow:0 12px 22px -10px rgba(79,70,229,.5);border-color:#a5a0ff}}
+.pay-opt.on{border-color:var(--pri);background:var(--pri2);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.pay-card{display:none;gap:8px}.pay-card.on{display:grid}
+.pay-tabs{display:flex;gap:8px}.pay-tabs button{flex:1;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer}.pay-tabs button.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}
+.pay-err{color:var(--bad);font-size:13px;min-height:18px}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}.card,.btn,.cbtn{transition:none}}
+
+/* ===== v13: clear blue background, readable text, tight stack ===== */
+body{background:linear-gradient(160deg,#1e4fc4,#2f7be8 50%,#5aa9ff);background-attachment:fixed}
+body::before{background:radial-gradient(circle,#7cc4ff,transparent 65%)}body::after{background:radial-gradient(circle,#1d4ed8,transparent 65%)}
+.brand{color:#fff;text-shadow:0 1px 8px rgba(0,20,80,.45)}.brand span{color:#bfe0ff}
+.cw .csec>h2,.cw .csec>.mut,.cw .csec>h3,.cw>h2,.cw>.mut{color:#fff;text-shadow:0 1px 6px rgba(0,20,80,.4)}
+.stk{display:grid;gap:8px;align-content:start}
+.pay-err{font-weight:600}.pay-chk{display:flex;gap:8px;align-items:center;margin-top:8px}.pay-chk input{width:auto}
+#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#1e4fc4,#5aa9ff);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-weight:700}
+.qrb{text-align:center}.qrb img{width:210px;height:210px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:6px}
+.shotc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding:12px;border:2px dashed var(--pri);border-radius:14px;background:var(--pri2);cursor:pointer;font-weight:700;color:var(--pri)}
+.shot-th{max-width:100%;max-height:180px;border-radius:10px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div id="gate">Checking sign-in…</div>
+<div class="wrap">
+<div class="banner">Preview v14 – sample data. Registrations submitted on the welcome page are saved in this browser for the demo.</div>
+<header>
+  <div class="brand">Smart<span>Cable</span> &amp; Broadband</div>
+  <div class="tabs" id="tabs">
+    <button class="on" data-v="cust"><span data-t="Customer">Customer</span></button><button data-v="staff"><span data-t="Staff">Staff</span></button><button data-v="admin"><span data-t="Admin">Admin</span></button>
+  </div>
+<div class="tools"><button class="gear" id="fBtn" onclick="openF()">Filter ▾</button><input class="srch" id="srch" placeholder="Search ID, name, phone, cable ID" onkeydown="if(event.key==='Enter')runSearch()"><button class="gear" id="sBtn" onclick="runSearch()">Search</button><button class="gear" id="bell" onclick="openNotif()" aria-label="Notifications">🔔<span class="bdg" id="nb"></span></button><button class="gear" onclick="openSet()" data-t="Settings">⚙ Settings</button></div>
+</header>
+
+<!-- CUSTOMER -->
+<section class="view on" id="cust">
+<div class="grid g2">
+  <div class="card"><h2>My account details</h2><div class="mut" style="margin-bottom:6px">You can see only your own account.</div>
+    <div class="row"><span>Customer ID</span><b>CUST-1042</b></div>
+    <div class="row"><span>Name</span><b>Ravi Kumar</b></div>
+    <div class="row"><span>Mobile</span><b>98765 43212</b></div>
+    <div class="row"><span>Email</span><b>ravi.kumar@gmail.com</b></div>
+    <div class="row"><span>Address</span><b style="text-align:right">12, 3rd Street, Anna Nagar, Chennai 600040</b></div>
+    <div class="row"><span>Services</span><b>Cable TV + Wi-Fi 100 Mbps</b></div>
+    <div class="row"><span>Status</span><span class="pill ok">Active</span></div>
+  </div>
+  <div class="card">
+    <h2>Hello, Ravi Kumar <span class="mut">· CUST-1042</span></h2>
+    <div class="row"><span>Previous outstanding</span><b>₹700</b></div>
+    <div class="row"><span>Current subscription (TV + Wi-Fi)</span><b id="curBill">₹600</b></div>
+    <div class="row"><span>Payments received</span><b id="payRec">₹0</b></div>
+    <div class="row tot"><span>Total amount due</span><span id="totDue">₹1,300</span></div>
+    <div class="mut">Due date: 10 Dec 2026 · <span class="pill warn" id="dueLn">Pending</span></div>
+    <button class="btn" id="payBtn" onclick="openPay()">Pay Now</button>
+    <button class="btn" style="background:var(--pri2);color:var(--pri)" onclick="toast('Demo: invoice PDF download')">Download invoice</button>
+  </div>
+  <div class="stk">
+  <div class="card sm"><h2>Your area staff</h2><div id="cStaff"></div></div>
+  <div class="card sm"><h2>My requests <span id="cReqT"></span></h2><div id="cReq"></div></div>
+  <div class="card sm"><h2>Notifications</h2><div id="cNotif"></div></div>
+  </div>
+  <div class="card">
+    <h2>Send a request</h2>
+    <div class="mut">Hold, remove, new installation or cancel installation. The admin must accept it.</div>
+    <select class="fld" id="rType" onchange="rTog()"><option>Hold</option><option>Remove service</option><option>New installation</option><option>Cancel installation</option></select>
+    <select class="fld" id="rSvc"><option>Cable</option><option>Wi-Fi</option><option>Both</option></select>
+    <select class="fld" id="rMon"><option value="1">1 month</option><option value="2">2 months</option></select>
+    <input class="fld" id="rWhy" placeholder="Reason (optional)">
+    <button class="btn" onclick="submitReq()">Send request</button>
+  </div>
+  <div class="card" id="instCard">
+    <h2>Installation <span class="pill warn">optional</span></h2>
+    <div class="mut">Tap Send only when you want an installation (TV cable or Wi-Fi). The admin and your area staff are told only then.</div>
+    <select class="fld" id="iSvc"><option>Cable TV</option><option>Wi-Fi</option><option>Both</option></select>
+    <input class="fld" id="iAddr" placeholder="Installation address">
+    <input class="fld" id="iLm" placeholder="Landmark (optional)">
+    <button class="btn" onclick="sendInst()">Send installation details</button>
+  </div>
+  <div class="card"><h2>Payment history <span class="pill warn">read-only</span></h2><div id="cPay"></div></div>
+</div>
+<div class="cw">
+<div class="hero"><h1>Cable TV &amp; Broadband,<br>made simple.</h1><p>1,000+ channels, fast Wi-Fi and one easy monthly bill.</p><button class="cbtn w" onclick="document.getElementById('plans').scrollIntoView()">See plans ↓</button></div>
+<div class="csec"><h2>Our services</h2><div class="mut">Pick a category to explore</div>
+<div class="grid g2"><div class="card"><h2>📺 Cable TV</h2><div class="mut">1,000 channels in 10 categories. Start with a plan and add extra channels any time.</div></div><div class="card"><h2>📶 Broadband Wi-Fi</h2><div class="mut">Home internet from 30 to 200 Mbps. Cable TV and Wi-Fi are managed separately on one account.</div></div></div>
+<h2 style="margin-top:22px">Channel categories</h2><div class="chips" id="cats"></div></div>
+<div class="csec" id="plans"><h2>Cable TV plans</h2><div class="mut">Catalogue: 1,000 channels. Sample plans for preview.</div>
+<div class="grid g4w" id="planGrid"></div>
+<div class="card" style="margin-top:14px"><h2>Add extra channels</h2><div class="mut">Choose extras on top of your plan. Each channel has its own price; you are never charged for a channel already in your plan.</div>
+<select class="fld" id="planSel" onchange="calc()"></select><div id="extras"></div>
+<div class="row"><span>Extra channels selected</span><b id="xc">0</b></div><div class="row"><span>Extra channels total</span><b id="xt">₹0</b></div><div class="row"><b>Monthly total</b><b id="tot">₹200</b></div>
+<div class="note">Sample prices. Final channel prices follow the limits the admin sets under applicable TRAI rules.</div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="cbtn" onclick="applyCable()">Apply for this plan</button><button class="cbtn g" onclick="cancelPlan()">Cancel plan</button></div></div></div>
+<div class="csec" id="wifi"><h2>Wi-Fi plans</h2><div class="mut">Speed and monthly data. Sample values for preview.</div><div class="grid g4w" id="wifiGrid"></div></div>
+<div class="csec"><h2>How billing works</h2><div class="card">
+<div class="step"><b>1</b><div>Bill is generated on the <b>1st</b> of every month. Pay between the <b>1st and 5th</b>.</div></div>
+<div class="step"><b>2</b><div>Due date is <b>10 days</b> after the bill date.</div></div>
+<div class="step"><b>3</b><div>A reminder goes out <b>one day before</b> the due date to the customer, admin and assigned staff.</div></div>
+<div class="step"><b>4</b><div>Not paid? An <b>overdue notice</b> goes to all three, then a <b>warning</b>, plus an SMS and a customer-care call to the customer.</div></div>
+<div class="step"><b>5</b><div>Unpaid amounts carry forward to the next bill.</div></div></div></div>
+<div class="csec"><h2>How to get connected</h2><div class="card">
+<div class="step"><b>1</b><div>Create an account and submit the form (name, mobile, email, address, service).</div></div>
+<div class="step"><b>2</b><div>Admin and staff are notified, contact you, and the admin approves.</div></div>
+<div class="step"><b>3</b><div>After approval the payment option appears for you.</div></div>
+<div class="step"><b>4</b><div>After payment, installation is scheduled and done. Your service then goes Active.</div></div></div></div>
+</div>
+</section>
+
+<!-- STAFF -->
+<section class="view" id="staff">
+<div class="grid g4" style="margin-bottom:12px">
+  <div class="card kpi" style="cursor:pointer" onclick="kAssigned()"><b id="kA">0</b><span>Assigned customers ›</span></div>
+  <div class="card kpi" style="cursor:pointer" onclick="kPend()"><b id="kP">3</b><span>Pending installations ›</span></div>
+  <div class="card kpi"><b id="sToday">₹0</b><span>Today's collection</span></div>
+  <div class="card kpi"><b id="sMon">₹0</b><span>This month</span></div>
+  <div class="card kpi"><b id="sTot">₹0</b><span>Total revenue collected</span></div>
+</div>
+<div class="card" style="margin-bottom:12px"><h2>Customer requests <span class="pill warn" id="sReqN">0</span></h2><div class="mut" style="margin-bottom:6px">Requests from your assigned customers. The admin decides; you can only view. You see Accepted or Rejected here as soon as the admin decides.</div><div id="sReq"></div></div>
+<div class="card" style="margin-bottom:12px"><h2>Notifications</h2><div id="sNotif"></div></div>
+<div class="grid g2">
+  <div class="card"><h2>Collected vs pending</h2><div class="pie" id="sp1"></div></div>
+  <div class="card"><h2>Who has paid</h2><div class="pie" id="sp2"></div></div>
+  <div class="card"><h2>My areas</h2><div class="seg2" id="sAreaSeg"><button class="on" data-m="c">Customers</button><button data-m="p">Collected</button><button data-m="d">Pending</button></div><div class="pie" id="sp3"></div></div>
+  <div class="card"><h2>Total revenue (my collection)</h2>
+    <svg viewBox="0 0 300 130" width="100%" role="img" aria-label="Collection bars"><g fill="var(--pri)"><rect x="12" y="75" width="34" height="45" rx="4"/><rect x="62" y="62" width="34" height="58" rx="4"/><rect x="112" y="66" width="34" height="54" rx="4"/><rect x="162" y="50" width="34" height="70" rx="4"/><rect x="212" y="40" width="34" height="80" rx="4"/><rect x="262" y="34" width="34" height="86" rx="4"/></g><g fill="var(--mut)" font-size="10" text-anchor="middle"><text x="29" y="129">Jun</text><text x="79" y="129">Jul</text><text x="129" y="129">Aug</text><text x="179" y="129">Sep</text><text x="229" y="129">Oct</text><text x="279" y="129">Nov</text></g></svg></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>Area-wise summary</h2><div class="scroll"><table id="sAreaTbl"></table></div></div>
+<div class="card" id="sDetail" style="margin-top:12px"><h2>Overall customer details</h2>
+<div class="mut" id="sHint" style="margin-bottom:6px">Tap any slice in the pie charts above to see its paid / not paid and area-wise details in a popup.</div>
+<div id="sDrill"></div>
+<input class="fld" id="sQ" placeholder="Search name, customer ID, area, mobile or cable ID" oninput="staffList()">
+<div class="mut" id="sLbl" style="margin:4px 0"></div><div class="scroll"><table id="sCust"></table></div>
+<div class="note">Staff can see details of their assigned customers only. They cannot edit payments or prices.</div></div>
+<div class="card" style="margin-top:12px"><h2>Registrations in my area</h2><div class="mut" style="margin-bottom:6px">Approved or not approved by the admin. Mark the installation done when the work is complete; only then is the customer counted as a subscriber.</div><div id="sRegs"></div></div>
+<div class="card" style="margin-top:12px"><h2>Pending installation requests</h2><div class="mut" style="margin-bottom:6px">Tap a customer to see full details.</div><div id="sInst"></div></div>
+
+<div class="card" style="margin-top:12px"><h2>My attendance</h2><div class="row"><span>Today</span><span id="attNow">—</span></div><div class="row"><span>This month</span><span>Present 18 days · Absent 2</span></div>
+<div style="display:flex;gap:8px"><button class="btn" onclick="checkIn()">Check in</button><button class="btn" style="background:var(--pri2);color:var(--pri)" onclick="checkOut()">Check out</button></div></div>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="admin">
+<div class="grid g4" style="margin-bottom:12px">
+  <div class="card kpi" style="cursor:pointer" onclick="kTotal()"><b id="kTot">0</b><span>Total customers</span></div>
+  <div class="card kpi"><b id="kMon">₹0</b><span>Monthly revenue</span></div>
+  <div class="card kpi"><b id="kOut">₹0</b><span>Outstanding</span></div>
+  <div class="card kpi"><b id="kReg">0</b><span>Pending registrations</span></div>
+</div>
+<div class="card" style="margin-bottom:12px"><h2>Customer requests <span class="pill warn" id="holdN">0</span></h2><div class="mut" style="margin-bottom:6px">Hold, remove, new installation or cancel installation. Nothing is done until you accept. Staff can only view.</div><div id="holdList"></div></div>
+<div class="card" style="margin-bottom:12px"><h2>Notifications</h2><div id="aNotif"></div></div>
+<div class="grid g2">
+  <div class="card"><h2>Revenue (last 6 months)</h2>
+    <svg viewBox="0 0 300 130" width="100%" role="img" aria-label="Revenue bars">
+      <g fill="var(--pri)"><rect x="12" y="70" width="34" height="50" rx="4"/><rect x="62" y="55" width="34" height="65" rx="4"/><rect x="112" y="60" width="34" height="60" rx="4"/><rect x="162" y="40" width="34" height="80" rx="4"/><rect x="212" y="30" width="34" height="90" rx="4"/><rect x="262" y="22" width="34" height="98" rx="4"/></g>
+      <g fill="var(--mut)" font-size="10" text-anchor="middle"><text x="29" y="129">Jun</text><text x="79" y="129">Jul</text><text x="129" y="129">Aug</text><text x="179" y="129">Sep</text><text x="229" y="129">Oct</text><text x="279" y="129">Nov</text></g>
+    </svg></div>
+  <div class="card"><h2>Pending registrations</h2><div id="regList"></div></div>
+</div>
+<div class="grid g2" style="margin-top:12px">
+  <div class="card"><h2>Collected vs pending</h2><div class="pie" id="pie1"></div></div>
+  <div class="card"><h2>Customers by service</h2><div class="pie" id="pie2"></div></div>
+  <div class="card"><h2>Wi-Fi customers: paid vs unpaid</h2><div class="pie" id="pie3"></div></div>
+  <div class="card"><h2>Area-wise split</h2><div class="seg2" id="areaSeg"><button class="on" data-m="c">Customers</button><button data-m="p">Collected</button><button data-m="d">Pending</button><button data-m="w">Wi-Fi</button></div><div class="pie" id="pie4"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>Area-wise summary</h2><div class="scroll"><table id="areaTbl"></table></div></div>
+<div class="card" id="aDetail" style="margin-top:12px"><h2>Overall customer details</h2>
+<div class="mut" id="aHint" style="margin-bottom:6px">Tap any slice in the pie charts above to see its paid / not paid and area-wise details in a popup.</div>
+<div id="aDrill"></div>
+<div class="seg2" id="dSeg"><button class="on" data-k="c">Customers</button><button data-k="s">Staff</button></div>
+<input class="fld" id="aQ" placeholder="Search name, customer ID, area, mobile or cable ID" oninput="adminList()">
+<div class="mut" id="aLbl" style="margin:4px 0"></div><div class="scroll"><table id="aTbl"></table></div></div>
+<div class="card" style="margin-top:12px"><h2>Staff attendance &amp; login log <span class="pill ok" id="presN">0</span></h2><div class="mut" style="margin-bottom:6px">Login and logout times for every staff member.</div><div class="scroll"><table id="logTbl"></table></div></div>
+<div class="card" style="margin-top:12px"><h2>Admin &amp; staff accounts</h2><div class="mut" style="margin-bottom:6px">Admin sign-in is checked on the server. Only the admin can create staff accounts.</div>
+<div class="row"><span><b>Main Admin</b> · Owner</span><span class="pill ok">Active</span></div>
+<div id="staffList"></div>
+<div style="margin-top:10px"><b>Add staff</b>
+<input class="fld" id="sN" placeholder="Staff name"><input class="fld" id="sM" placeholder="Mobile number" inputmode="numeric" maxlength="10"><input class="fld" id="sA" placeholder="Assigned area (e.g. Adyar)"><input class="fld" id="sU" placeholder="Staff username (for login)" autocapitalize="none" autocomplete="off"><div style="position:relative"><input class="fld" id="sP" type="password" placeholder="Staff password (min 8 characters)" autocomplete="new-password"><button type="button" class="mini pill warn" style="position:absolute;right:8px;top:8px" onclick="var i=$('sP'),h=i.type=='password';i.type=h?'text':'password';this.textContent=h?'Hide':'Show'">Show</button></div>
+<label class="mut" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sC"> Can collect cash</label>
+<button class="btn" onclick="addStaff()">Create staff account</button></div></div>
+
+<div class="card" style="margin-top:12px"><h2>Recent payments <span class="pill warn">read-only</span></h2><div class="scroll"><table>
+<tr><th>Receipt</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th></tr>
+<tr><td>RCT-500231</td><td>Meena S</td><td>₹600</td><td>UPI</td><td><span class="pill ok">Success</span></td></tr>
+<tr><td>RCT-500230</td><td>Arun P</td><td>₹500</td><td>Cash</td><td><span class="pill ok">Success</span></td></tr>
+<tr><td>RCT-500229</td><td>Divya R</td><td>₹300</td><td>Card</td><td><span class="pill bad">Failed</span></td></tr>
+</table></div><div class="note">No edit or delete controls exist for payments, by design.</div></div>
+</section>
+</div>
+<div class="modal" id="fm" onclick="if(event.target===this)closeM('fm')"><div class="sheet">
+ <div class="tb"><h2 id="fT" style="margin:0">Filter</h2><button class="link" onclick="closeM('fm')">✕</button></div>
+ <div class="mut" id="fCrumb" style="min-height:20px"></div>
+ <div id="fBody"></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="background:var(--pri2);color:var(--pri)" onclick="fBack()">Back</button><button class="btn" style="background:var(--pri2);color:var(--pri)" onclick="openF()">Reset</button></div>
+</div></div>
+<div class="modal" id="dm" onclick="if(event.target===this)closeM('dm')"><div class="sheet" id="dmBody"></div></div>
+<div class="modal" id="sm" onclick="if(event.target===this)closeM('sm')"><div class="sheet">
+ <div class="tb"><h2 id="smT" style="margin:0">Settings</h2><button class="link" onclick="closeM('sm')">✕</button></div>
+ <h3 data-t="Language">Language</h3>
+ <select class="fld" id="lang" onchange="setLang(this.value)"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option></select>
+ <div id="apBox"><h3 data-t="AutoPay">AutoPay</h3>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ap" style="width:auto"> Enable AutoPay (UPI mandate)</label>
+ <select class="fld" id="ud"><option>30 days</option><option>90 days</option><option selected>180 days</option><option>365 days</option></select></div>
+ <h3 data-t="Profile">Profile</h3>
+ <input class="fld" id="pName" placeholder="Name"><input class="fld" id="pMob" placeholder="Mobile" inputmode="numeric" maxlength="10">
+ <button class="btn" onclick="saveProfile()" data-t="Save">Save</button>
+ <h3 data-t="Change email">Change email</h3>
+ <input class="fld" id="eNew" type="email" placeholder="New email (Gmail)"><button class="btn" onclick="saveEmail()" data-t="Save">Save</button>
+ <h3 data-t="Change address">Change address</h3>
+ <input class="fld" id="aNew" placeholder="New address"><button class="btn" onclick="saveAddr()" data-t="Save">Save</button>
+ <h3 data-t="Change password">Change password</h3>
+ <input class="fld" id="pw1" type="password" placeholder="New password (min 8 characters)"><input class="fld" id="pw2" type="password" placeholder="Confirm new password">
+ <button class="btn" onclick="savePw()" data-t="Save">Save</button>
+ <button class="btn" style="background:var(--badbg);color:var(--bad);margin-top:18px" onclick="doLogout()" data-t="Log out">Log out</button>
+</div></div>
+<div class="pm" id="pm" onclick="if(event.target===this)closePM()"><div class="pmb" role="dialog" aria-modal="true" aria-labelledby="pmT">
+ <div class="pmh"><i id="pmDot">●</i><div><div class="pmt" id="pmT"></div><div class="mut" id="pmS"></div></div><button class="pmx" onclick="closePM()" aria-label="Close">✕</button></div>
+ <div id="pmBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="payM" onclick="if(event.target===this)closePay()"><div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="payT">
+<div class="tb" style="display:flex;justify-content:space-between;align-items:center"><h3 id="payT">Pay ₹1,300</h3><button class="link" onclick="closePay()" aria-label="Close">✕</button></div>
+<div class="qrb"><img id="qrImg" alt="UPI QR code" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 41 41%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%2241%22 height=%2241%22 fill=%22%23fff%22/%3E%3Cpath d=%22M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM31 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM19 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM35 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM29 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM17 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z%22 fill=%22%23000%22/%3E%3C/svg%3E"><div><b id="qrAmt">₹1,300</b></div><div class="mut">Scan this QR with any UPI app and pay. Demo QR code.</div></div>
+<div class="shotc" onclick="openShot()"><span>Upload payment screenshot</span><span>›</span></div>
+</div></div>
+<div class="modal" id="payS" onclick="if(event.target===this)closeShot()"><div class="sheet pay-sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+<div class="tb" style="display:flex;justify-content:space-between;align-items:center"><h3 id="shT">Payment screenshot</h3><button class="link" onclick="closeShot()" aria-label="Close">✕</button></div>
+<div class="mut">Enter the amount you paid and add the screenshot. Your bill status changes by that amount.</div>
+<input class="fld" id="shA" inputmode="numeric" placeholder="Amount paid (₹)">
+<input id="shF" type="file" accept="image/*" style="display:none" onchange="shotPrev(this)">
+<button class="btn" style="background:var(--pri2);color:var(--pri)" onclick="$('shF').click()" id="shAdd">Add file</button>
+<img class="shot-th" id="shImg" alt="Screenshot preview">
+<div class="pay-err" id="shE" role="status" aria-live="polite"></div>
+<button class="btn" id="shGo" onclick="shotGo()">Submit</button>
+</div></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var ME_STAFF='Suresh K';
+function forMe(n){return n.area?regForStaff({ar:n.area}):(!n.sf||n.sf==ME_STAFF)}
+var fmt=function(n){return '₹'+n.toLocaleString('en-IN')};
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$(b.dataset.v).classList.add('on');tools()}});
+var CATS=[['Tamil',140],['English',110],['Hindi',160],['Sports',60],['News',120],['Movies',90],['Entertainment',130],['Kids',50],['Music',70],['Others',70]];
+$('cats').innerHTML=CATS.map(function(c){return '<span class="chip">'+c[0]+' · '+c[1]+'</span>'}).join('');
+var PLANS=[['Basic',200,150,['150+ channels','All 10 categories','Add extras anytime']],['Standard',400,300,['300 channels','HD news &amp; movies','Add extras anytime']],['Premium',800,600,['600 channels','Sports &amp; HD bouquets','Add extras anytime']],['Ultimate',1000,1000,['All 1,000 channels','Every category','Best value']]];
+$('planGrid').innerHTML=PLANS.map(function(p,i){return '<div class="card plan'+(i==1?' pop':'')+'"><b>'+p[0]+'</b><div class="price">'+fmt(p[1])+'<small> /month</small></div><ul>'+p[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="cbtn g f" onclick="pick('+i+')">Choose</button></div>'}).join('');
+$('planSel').innerHTML=PLANS.map(function(p,i){return '<option value="'+i+'">'+p[0]+' – '+fmt(p[1])+' ('+p[2]+' channels)</option>'}).join('');
+var EX=[['Star Sports 2 HD',12],['Zee Tamil HD',8],['Cartoon Network',4],['Sun Music',3],['HBO HD',9],['Discovery HD',6],['Colors Hindi',5],['Pogo',3],['NDTV 24x7',4],['Vijay Super',3]];
+$('extras').innerHTML=EX.map(function(e,i){return '<label class="ex"><span><input type="checkbox" data-i="'+i+'" onchange="calc()"> '+e[0]+'</span><b>'+fmt(e[1])+'</b></label>'}).join('');
+function calc(){var base=PLANS[+$('planSel').value][1],n=0,s=0;document.querySelectorAll('#extras input:checked').forEach(function(c){n++;s+=EX[+c.dataset.i][1]});
+ $('xc').textContent=n;$('xt').textContent=fmt(s);$('tot').textContent=fmt(base+s)}
+function pick(i){$('planSel').value=i;calc();$('planSel').scrollIntoView({block:'center'})}
+var WIFI=[[30,399,'300 GB'],[50,499,'600 GB'],[100,699,'1,500 GB'],[200,999,'Unlimited']];
+$('wifiGrid').innerHTML=WIFI.map(function(w,i){return '<div class="card"><b>'+w[0]+' Mbps</b><div class="price">'+fmt(w[1])+'<small> /month</small></div><div class="mut">Data: '+w[2]+'</div><button class="cbtn g f" style="margin-top:10px" onclick="applyWifi('+i+')">Apply</button></div>'}).join('');
+calc();
+var fm=function(n){return fmt(n)};
+var num=function(n){return n.toLocaleString('en-IN')};
+var STAFF=[{n:'Suresh K',a:'Anna Nagar',c:true,on:true},{n:'Mani R',a:'Velachery',c:false,on:true},{n:'Priya D',a:'Adyar',c:true,on:false}];
+function staffR(){$('staffList').innerHTML=STAFF.map(function(s,i){return '<div class="row"><span><b>'+s.n+'</b> · Staff<br><span class="mut">'+s.a+(s.c?' · cash collection':'')+'</span></span><span><span class="pill '+(s.on?'ok':'bad')+'">'+(s.on?'Active':'Inactive')+'</span> <button class="mini pill warn" onclick="togStaff('+i+')">'+(s.on?'Deactivate':'Activate')+'</button></span></div>'}).join('')}
+function togStaff(i){STAFF[i].on=!STAFF[i].on;staffR();toast('Staff '+(STAFF[i].on?'activated':'deactivated')+' (demo)')}
+function addStaff(){var n=$('sN').value.trim(),m=$('sM').value.trim(),ar=$('sA').value.trim(),u=$('sU').value.trim(),pw=$('sP').value;
+  if(!n||!/^[6-9]\d{9}$/.test(m)){toast('Enter staff name and a valid 10-digit mobile');return}
+  if(!ar){toast('Enter the area this staff handles');return}
+  if(u.length<4||pw.length<8){toast('Username (min 4) and password (min 8 characters) are required');return}
+  fetch('/api/staff/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,mobile:m,area:ar,username:u,password:pw,cash:$('sC').checked})})
+   .then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){toast(j.error||'Could not create the staff account');return}
+    addStaffRow({name:n,area:ar,mobile:m,cash:$('sC').checked});
+    $('sN').value=$('sM').value=$('sA').value=$('sU').value=$('sP').value='';$('sC').checked=false;staffR();renderAll();toast(j.id+' created – they can sign in with that username and password')})
+   .catch(function(){toast('Server not reachable')})}
+function addStaffRow(c){if(STAFF.some(function(x){return x.n==c.name}))return;STAFF.push({n:c.name,a:c.area,c:!!c.cash,on:true});SSTAFF.push([c.name,c.area,(c.mobile||'').slice(0,5)+' '+(c.mobile||'').slice(5),c.cash?'Yes':'No'])}
+staffR();
+var CUSTS=[
+ {id:'CUST-1042',n:'Ravi Kumar',m:'98765 43212',e:'ravi.kumar@gmail.com',ad:'12, 3rd Street, Anna Nagar, Chennai 600040',ar:'Anna Nagar',sv:'Cable TV + Wi-Fi 100 Mbps',pl:'Standard ₹400',o:1300,lp:'₹600 · 4 Nov',st:'Active',sf:'Suresh K'},
+ {id:'CUST-1043',n:'Meena S',m:'97654 11245',e:'meena.s@gmail.com',ad:'45, Gandhi Road, K.K. Nagar, Chennai 600078',ar:'K.K. Nagar',sv:'Cable TV',pl:'Basic ₹200',o:0,lp:'₹200 · 2 Dec',st:'Active',sf:'Mani R'},
+ {id:'CUST-1044',n:'Arun P',m:'96543 78012',e:'arun.p@gmail.com',ad:'7, Lake View, Velachery, Chennai 600042',ar:'Velachery',sv:'Wi-Fi 50 Mbps',pl:'₹499 /month',o:900,lp:'₹499 · 1 Oct',st:'Active (hold requested)',sf:'Mani R'},
+ {id:'CUST-1045',n:'Divya R',m:'99887 65403',e:'divya.r@gmail.com',ad:'22, Beach Road, Adyar, Chennai 600020',ar:'Adyar',sv:'Cable TV + Wi-Fi',pl:'Premium ₹800',o:0,lp:'—',st:'Installation in progress',sf:'Suresh K'},
+ {id:'CUST-1046',n:'Karthik M',m:'94455 22110',e:'karthik.m@gmail.com',ad:'9, Usman Road, T. Nagar, Chennai 600017',ar:'T. Nagar',sv:'Cable TV + Wi-Fi',pl:'Awaiting approval',o:0,lp:'—',st:'Pending approval',sf:'—'},
+ {id:'CUST-1047',n:'Lakshmi V',m:'93344 55671',e:'lakshmi.v@gmail.com',ad:'31, Temple St, Anna Nagar, Chennai 600040',ar:'Anna Nagar',sv:'Cable TV',pl:'Standard ₹400',o:400,lp:'₹400 · 5 Nov',st:'Active',sf:'Suresh K'}];
+var SSTAFF=[['Suresh K','Anna Nagar','98400 11122','Yes'],['Mani R','Velachery','98400 33344','No'],['Priya D','Adyar','98400 55566','Yes']];
+function showCust(id){var c=CUSTS.filter(function(x){return x.id==id})[0];var r=function(a,b){return '<div class="row"><span>'+a+'</span><b style="text-align:right">'+b+'</b></div>'};
+ $('dmBody').innerHTML='<div class="tb"><h2 style="margin:0">'+c.n+'</h2><button class="link" onclick="closeM(\'dm\')">✕</button></div>'+r('Customer ID',c.id)+(c.cb?r('Cable ID',c.cb):'')+r('Mobile',c.m)+r('Email',c.e)+r('Address',c.ad)+r('Area',c.ar)+r('Services',c.sv)+r('Plan',c.pl)+r('Outstanding',fmt(c.o))+r('Last payment',c.lp)+r('Status',c.st)+r('Assigned staff',c.sf)+reqH(c)+payH(c);openM('dm')}
+function showStaff(i){var t=SSTAFF[i];var r=function(a,b){return '<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'};
+ $('dmBody').innerHTML='<div class="tb"><h2 style="margin:0">'+t[0]+'</h2><button class="link" onclick="closeM(\'dm\')">✕</button></div>'+r('Role','Staff')+r('Area',t[1])+r('Mobile',t[2])+r('Can collect cash',t[3])+r('Assigned customers',subsAll().filter(function(c){return c.sf==t[0]}).length);openM('dm')}
+function openM(i){$(i).classList.add('on')}function closeM(i){$(i).classList.remove('on')}
+var dKind='c';
+document.querySelectorAll('#dSeg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#dSeg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');dKind=b.dataset.k;adminList()}});
+var LOGS=[{n:'Suresh K',d:'Today',i:'09:02 AM',o:''},{n:'Mani R',d:'Today',i:'09:30 AM',o:''},{n:'Suresh K',d:'30 Nov',i:'09:05 AM',o:'06:10 PM'},{n:'Mani R',d:'30 Nov',i:'09:45 AM',o:'05:55 PM'},{n:'Priya D',d:'30 Nov',i:'—',o:'—',ab:true}];
+function nowT(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}).toUpperCase()}
+function todayRow(){return LOGS.filter(function(l){return l.n==ME_STAFF&&l.d=='Today'})[0]}
+function logs(){var st=function(l){return l.ab?'<span class="pill bad">Absent</span>':l.o?'<span class="pill ok">Present</span>':'<span class="pill warn">Online</span>'};
+ $('logTbl').innerHTML='<tr><th>Staff</th><th>Date</th><th>Login</th><th>Logout</th><th>Status</th></tr>'+LOGS.map(function(l){return '<tr><td>'+l.n+'</td><td>'+l.d+'</td><td>'+l.i+'</td><td>'+(l.o||'—')+'</td><td>'+st(l)+'</td></tr>'}).join('');
+ $('presN').textContent=LOGS.filter(function(l){return l.d=='Today'&&!l.ab}).length+' present today';
+ var r=todayRow();$('attNow').textContent=!r?'Not checked in':r.o?'In '+r.i+' · Out '+r.o:'Checked in '+r.i}
+function checkIn(){var r=todayRow();if(r){toast(r.o?'Already checked out today':'Already checked in at '+r.i);return}LOGS.unshift({n:ME_STAFF,d:'Today',i:nowT(),o:''});logs();toast('Checked in (demo)')}
+function checkOut(){var r=todayRow();if(!r||r.o){toast('Check in first');return}r.o=nowT();logs();toast('Checked out (demo) \u2013 admin can see this')}
+function curRole(){var b=document.querySelector('#tabs button.on');return b.dataset.v}
+var NAMES={cust:'Ravi Kumar',staff:'Suresh K',admin:'Main Admin'},MOBS={cust:'9876543212',staff:'9840011122',admin:'9840000001'};
+function openSet(){var r=curRole();$('smT').textContent=(LANG[$('lang').value]||LANG.en)['Settings'].replace('\u2699 ','')+' \u2013 '+{cust:'Customer',staff:'Staff',admin:'Admin'}[r];
+ $('apBox').style.display=r=='cust'?'block':'none';$('pName').value=NAMES[r];$('pMob').value=MOBS[r];openM('sm')}
+function saveProfile(){if(!$('pName').value.trim()||!/^[6-9]\d{9}$/.test($('pMob').value)){toast('Enter a name and a valid 10-digit mobile');return}toast('Profile updated (demo)')}
+function saveEmail(){if(!/^\S+@\S+\.\S+$/.test($('eNew').value)){toast('Enter a valid email');return}$('eNew').value='';toast('Email updated (demo)')}
+function saveAddr(){if($('aNew').value.trim().length<8){toast('Enter the full address');return}$('aNew').value='';toast('Address updated (demo)')}
+function savePw(){var a=$('pw1').value,b=$('pw2').value;if(a.length<8){toast('Password must be at least 8 characters');return}if(a!=b){toast('Passwords do not match');return}$('pw1').value=$('pw2').value='';toast('Password changed (demo)')}
+function doLogout(){if(curRole()=='staff'){var r=todayRow();if(r&&!r.o){r.o=nowT();logs()}}closeM('sm');fetch('/api/logout',{method:'POST'}).then(function(){location.href='cabletv-welcome.html'},function(){location.href='cabletv-welcome.html'})}
+var LANG={en:{},ta:{Customer:'கஸ்டமர்',Staff:'ஸ்டாஃப்',Admin:'அட்மின்',Settings:'⚙ அமைப்புகள்',Language:'மொழி',AutoPay:'ஆட்டோபே',Profile:'சுயவிவரம்',Save:'சேமி','Change email':'மின்னஞ்சல் மாற்று','Change address':'முகவரி மாற்று','Change password':'கடவுச்சொல் மாற்று','Log out':'வெளியேறு'},
+ hi:{Customer:'ग्राहक',Staff:'स्टाफ',Admin:'एडमिन',Settings:'⚙ सेटिंग्स',Language:'भाषा',AutoPay:'ऑटोपे',Profile:'प्रोफ़ाइल',Save:'सेव','Change email':'ईमेल बदलें','Change address':'पता बदलें','Change password':'पासवर्ड बदलें','Log out':'लॉग आउट'}};
+LANG.en=new Proxy({},{get:function(_,k){return k==='Settings'?'\u2699 Settings':k}});
+function setLang(l){var d=LANG[l]||LANG.en;document.querySelectorAll('[data-t]').forEach(function(e){var k=e.dataset.t;e.textContent=l=='en'?(k=='Settings'?'\u2699 Settings':k):(d[k]||k)})}
+logs();
+var EXTRA={'CUST-1042':{t:'B',pd:false,cb:'CBL-2042'},'CUST-1043':{t:'C',pd:true,cb:'CBL-2043'},'CUST-1044':{t:'W',pd:false,cb:''},'CUST-1045':{t:'B',pd:null,cb:'CBL-2045'},'CUST-1046':{t:'B',pd:null,cb:''},'CUST-1047':{t:'C',pd:false,cb:'CBL-2047'}};
+CUSTS.forEach(function(c){var x=EXTRA[c.id];c.t=x.t;c.pd=x.pd;c.cb=x.cb});
+CUSTS.push(
+ {id:'CUST-1048',n:'Anitha G',m:'90030 11223',e:'anitha.g@gmail.com',ad:'18, Main Rd, Velachery, Chennai 600042',ar:'Velachery',sv:'Wi-Fi 100 Mbps',pl:'₹699 /month',o:0,lp:'₹699 · 3 Dec',st:'Active',sf:'Mani R',t:'W',pd:true,cb:''},
+ {id:'CUST-1049',n:'Bala S',m:'90031 22334',e:'bala.s@gmail.com',ad:'5, Beach Rd, Adyar, Chennai 600020',ar:'Adyar',sv:'Cable TV',pl:'Basic ₹200',o:600,lp:'₹200 · 2 Oct',st:'Active',sf:'Suresh K',t:'C',pd:false,cb:'CBL-2049'},
+ {id:'CUST-1050',n:'Ganesh T',m:'90032 33445',e:'ganesh.t@gmail.com',ad:'61, Gandhi Rd, K.K. Nagar, Chennai 600078',ar:'K.K. Nagar',sv:'Cable TV + Wi-Fi',pl:'Standard ₹400',o:0,lp:'₹1,100 · 1 Dec',st:'Active',sf:'Mani R',t:'B',pd:true,cb:'CBL-2050'},
+ {id:'CUST-1051',n:'Hema L',m:'90033 44556',e:'hema.l@gmail.com',ad:'27, Usman Rd, T. Nagar, Chennai 600017',ar:'T. Nagar',sv:'Cable TV',pl:'Basic ₹200',o:200,lp:'₹200 · 4 Nov',st:'Active',sf:'Mani R',t:'C',pd:false,cb:'CBL-2051'});
+var SVL={C:'Cable',W:'Wi-Fi',B:'Cable + Wi-Fi'},PL={paid:'Paid',unpaid:'Unpaid',all:'Overall'},F={a:null,s:null,p:null,step:0};
+function tools(){var r=curRole();['fBtn','srch','sBtn'].forEach(function(i){$(i).style.display=r=='cust'?'none':''})}
+function scope(){return subsAll().filter(function(c){return curRole()=='admin'||c.sf==ME_STAFF})}
+function areas(){var a=[];scope().forEach(function(c){if(a.indexOf(c.ar)<0)a.push(c.ar)});return a.sort()}
+function sel(){return scope().filter(function(c){return (F.a==null||F.a=='ALL'||c.ar==F.a)&&(!F.s||c.t==F.s)&&(!F.p||F.p=='all'||(F.p=='paid'?c.pd===true:c.pd===false))}).sort(function(a,b){return a.id<b.id?-1:1})}
+function openF(){fb='';XR=null;F={a:null,s:null,p:null,step:0};fRender();openM('fm')}
+function opt(label,n,step,val){return '<button class="opt" data-v="'+val+'" onclick="fPick('+step+',this.dataset.v)">'+label+'<br><span class="mut">'+n+' customers</span></button>'}
+function rowH(c,i){var p=c.pd===true?'<span class="pill ok">Paid</span>':c.pd===false?'<span class="pill bad">Unpaid</span>':'<span class="pill warn">Not billed</span>';
+ return '<div class="row" style="align-items:flex-start"><span><b>'+(i+1)+'. '+c.n+'</b><br><span class="mut">'+c.id+(c.cb?' · '+c.cb:'')+' · '+c.m+'</span><br><span class="mut">'+c.ar+' · '+SVL[c.t]+'</span>'+(XR?XR(c):'')+'</span><span style="text-align:right">'+p+'<br>'+fmt(c.o)+'<br><button class="link" onclick="showCust(\''+c.id+'\')">View</button></span></div>'}
+function showList(L,title){$('fT').textContent=title;$('fBody').innerHTML=(L.length?'<div class="mut" style="margin:6px 0">'+L.length+' customer'+(L.length>1?'s':'')+' · in customer ID order</div>'+L.map(rowH).join(''):'<div class="mut" style="padding:14px 0">No customers found.</div>')}
+function fRender(){var h='',L;
+ $('fCrumb').textContent=[F.a&&(F.a=='ALL'?'All areas':F.a),F.s&&SVL[F.s],F.p&&PL[F.p]].filter(Boolean).join(' › ');
+ if(F.step==0){$('fT').textContent='Filter · Choose area';h='<div class="opts">'+opt('All areas',scope().length,0,'ALL')+areas().map(function(a){return opt(a,scope().filter(function(c){return c.ar==a}).length,0,a)}).join('')+'</div>'}
+ else if(F.step==1){$('fT').textContent='Filter · Choose service';var P=F.p;F.p=null;h='<div class="opts">'+['C','W','B'].map(function(k){F.s=k;var n=sel().length;return opt(SVL[k],n,1,k)}).join('')+'</div>';F.s=null;F.p=P}
+ else if(F.step==2){$('fT').textContent='Filter · Choose payment';h='<div class="opts">'+['paid','unpaid','all'].map(function(k){F.p=k;var n=sel().length;return opt(PL[k],n,2,k)}).join('')+'</div>';F.p=null}
+ else{showList(sel(),'Filter · Customers');return}
+ $('fBody').innerHTML=h+(F.step==0?moreF():'')}
+function fPick(step,v){if(step==0)F.a=v;if(step==1)F.s=v;if(step==2)F.p=v;F.step=step+1;fRender()}
+function fBack(){if(F.step==-1&&fb){openF();return}if(F.step<=0){closeM('fm');return}F.step--;if(F.step==0)F.a=null;if(F.step==1)F.s=null;if(F.step==2)F.p=null;fRender()}
+function runSearch(){var q=$('srch').value.trim().toLowerCase();if(!q){toast('Type a name, phone, customer ID or cable ID');return}var d=q.replace(/\D/g,'');
+ var L=scope().filter(function(c){return c.n.toLowerCase().indexOf(q)>-1||c.id.toLowerCase().indexOf(q)>-1||(c.cb||'').toLowerCase().indexOf(q)>-1||(d&&c.m.replace(/\D/g,'').indexOf(d)>-1)}).sort(function(a,b){return a.id<b.id?-1:1});
+ fb='';XR=null;F={a:null,s:null,p:null,step:-1};$('fCrumb').textContent='Search: '+$('srch').value.trim();showList(L,'Search results');openM('fm')}
+tools();
+var XR=null,fb='';
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function mLabel(m){return MN[+m.slice(5,7)-1]+' '+m.slice(0,4)}
+function fD(d){return d.slice(8)+' '+MN[+d.slice(5,7)-1]+' '+d.slice(0,4)}
+var PAYRAW={'CUST-1042':[['2026-11-04',500,'UPI'],['2026-10-03',600,'UPI'],['2026-09-02',600,'Card'],['2026-08-04',600,'UPI']],
+ 'CUST-1043':[['2026-12-02',200,'UPI'],['2026-11-02',200,'UPI'],['2026-10-03',200,'Cash'],['2026-09-02',200,'UPI']],
+ 'CUST-1044':[['2026-09-01',499,'UPI'],['2026-08-02',499,'UPI'],['2026-07-03',499,'Card']],
+ 'CUST-1047':[['2026-11-05',400,'UPI'],['2026-10-04',400,'UPI'],['2026-09-05',400,'Cash']],
+ 'CUST-1048':[['2026-12-02',699,'UPI'],['2026-11-03',699,'UPI'],['2026-10-02',699,'Net Banking']],
+ 'CUST-1049':[['2026-09-02',200,'Cash'],['2026-08-03',200,'Cash'],['2026-07-04',200,'UPI']],
+ 'CUST-1050':[['2026-12-01',1100,'UPI'],['2026-11-02',1100,'UPI'],['2026-10-02',1100,'Card']],
+ 'CUST-1051':[['2026-11-04',200,'UPI'],['2026-10-04',200,'UPI'],['2026-09-03',200,'UPI']]};
+var PAYS={},rc=500100;
+Object.keys(PAYRAW).forEach(function(k){PAYS[k]=PAYRAW[k].map(function(p){return {d:p[0],a:p[1],m:p[2],r:'RCT-'+(rc++)}})});
+var UM={'CUST-1042':['2026-11','2026-12'],'CUST-1044':['2026-10','2026-11','2026-12'],'CUST-1047':['2026-12'],'CUST-1049':['2026-10','2026-11','2026-12'],'CUST-1051':['2026-12']};
+function patch(id,o){CUSTS.forEach(function(c){if(c.id==id)Object.keys(o).forEach(function(k){c[k]=o[k]})})}
+patch('CUST-1042',{lp:'₹500 · 4 Nov (partial)'});patch('CUST-1044',{o:1497,lp:'₹499 · 1 Sep'});patch('CUST-1049',{lp:'₹200 · 2 Sep'});patch('CUST-1048',{lp:'₹699 · 2 Dec'});
+CUSTS.forEach(function(c){c.um=UM[c.id]||[]});
+function getC(id){return CUSTS.filter(function(c){return c.id==id})[0]}
+function payH(c,nh){var P=PAYS[c.id]||[];return (nh?'':'<h3>Payment history <span class="pill warn">read-only</span></h3>')+(c.um.length?'<div class="row"><span>Unpaid months</span><b style="text-align:right">'+c.um.map(mLabel).join(', ')+'</b></div>':'')+(P.length?P.map(function(p){return '<div class="row"><span>'+fD(p.d)+'<br><span class="mut">'+p.r+' · '+p.m+'</span></span><b>'+fmt(p.a)+'</b></div>'}).join(''):'<div class="mut" style="padding:6px 0">No payments yet.</div>')}
+function moreF(){return '<h3>Payment filters</h3>'
+ +'<div class="row"><span>Unpaid for at least</span><span><input id="fN" type="number" min="1" max="12" value="2" class="fld" style="width:70px;display:inline-block;margin:0"> months <button class="link" onclick="runUnpaidN()">Show</button></span></div>'
+ +'<div class="row"><span>Unpaid last month (Nov 2026)</span><button class="link" onclick="runLastMonth()">Show</button></div>'
+ +'<div class="row" style="flex-wrap:wrap"><span>Paid between</span><span><input type="date" id="dF" class="fld" style="width:150px;display:inline-block;margin:0" value="2026-12-02"> – <input type="date" id="dT" class="fld" style="width:150px;display:inline-block;margin:0" value="2026-12-02"> <button class="link" onclick="runPaidRange()">Show</button></span></div>'}
+function showPF(L,crumb,title,x){fb='menu';XR=x;F={a:null,s:null,p:null,step:-1};$('fCrumb').textContent=crumb;showList(L,title)}
+function runUnpaidN(){var n=+$('fN').value||1;showPF(scope().filter(function(c){return c.um.length>=n}).sort(function(a,b){return a.id<b.id?-1:1}),'Unpaid for '+n+'+ month'+(n>1?'s':''),'Unpaid customers',function(c){return '<br><span class="mut">Unpaid: '+c.um.map(mLabel).join(', ')+'</span>'})}
+function runLastMonth(){showPF(scope().filter(function(c){return c.um.indexOf('2026-11')>-1}).sort(function(a,b){return a.id<b.id?-1:1}),'Unpaid last month (Nov 2026)','Unpaid last month',function(c){return '<br><span class="mut">Unpaid: '+c.um.map(mLabel).join(', ')+'</span>'})}
+function runPaidRange(){var f=$('dF').value,t=$('dT').value;if(!f||!t||f>t){toast('Choose a valid date range');return}
+ var inR=function(c){return (PAYS[c.id]||[]).filter(function(p){return p.d>=f&&p.d<=t})};
+ showPF(scope().filter(function(c){return inR(c).length}).sort(function(a,b){return a.id<b.id?-1:1}),'Paid '+fD(f)+(f==t?'':' – '+fD(t)),'Paid customers',function(c){return '<br><span class="mut">Paid: '+inR(c).map(function(p){return fD(p.d)+' '+fmt(p.a)+' ('+p.m+')'}).join(', ')+'</span>'})}
+var REQS=[{cid:'CUST-1044',type:'Hold',svc:'Wi-Fi',mon:2,why:'Travelling abroad',st:'Pending'},{cid:'CUST-1045',type:'Cancel installation',svc:'Both',mon:1,why:'',st:'Pending'}];
+var ACT={'Hold':'Pause the service','Remove service':'Remove the connection','New installation':'Go and install','Cancel installation':'Cancel the installation','Wi-Fi plan':'Change the Wi-Fi plan','Cable plan':'Change the cable plan','Cancel plan':'Cancel the plan'};
+function rDesc(r){return r.plan?r.type+' · '+r.plan:r.type+' · '+r.svc+(r.type=='Hold'?' · '+r.mon+' month'+(r.mon>1?'s':''):'')}
+var EM='Dashboard + Email to admin Gmail (demo)';
+var NOTIF=[{to:'admin',m:'New request from Arun P (CUST-1044): Hold · Wi-Fi · 2 months',ch:EM},{to:'admin',m:'New request from Divya R (CUST-1045): Cancel installation · Both',ch:EM},
+ {to:'staff',sf:'Suresh K',m:'Request from assigned customer Divya R: Cancel installation · Both – Pending admin decision',ch:'Dashboard'},
+ {to:'cust',cid:'CUST-1042',m:'Payment pending. Outstanding ₹700.',d:'Today'},{to:'cust',cid:'CUST-1042',m:'Installation completed.',d:'3 Nov'},{to:'cust',cid:'CUST-1042',m:'Subscription activated.',d:'4 Nov'}];
+function nRender(){var f=function(to,ok){return NOTIF.filter(function(n){return n.to==to&&ok(n)}).map(function(n){return '<div class="row"><span>'+n.m+(n.ch?'<br><span class="mut">'+n.ch+'</span>':'')+'</span><span class="mut">'+(n.d||'Today')+'</span></div>'}).join('')||'<div class="mut">No notifications.</div>'};
+ $('aNotif').innerHTML=f('admin',function(){return true});$('sNotif').innerHTML=f('staff',function(n){return forMe(n)});$('cNotif').innerHTML=f('cust',function(n){return n.cid=='CUST-1042'})}
+function stP(st){return st=='Accepted'?'<span class="pill ok">Accepted</span>':st=='Rejected'?'<span class="pill bad">Rejected</span>':null}
+function reqR(){$('holdN').textContent=REQS.filter(function(r){return r.st=='Pending'}).length+' pending';
+ var line=function(r){var c=getC(r.cid);return '<b>'+c.n+'</b> · '+c.id+'<br><span class="mut">'+rDesc(r)+(r.why?' · '+r.why:'')+'</span>'};
+ $('holdList').innerHTML=REQS.map(function(r,i){return '<div class="row"><span>'+line(r)+'</span><span>'+(r.st=='Pending'?'<button class="mini pill ok" onclick="decideId(\''+r.id+'\',\'Accepted\')">Accept</button> <button class="mini pill bad" onclick="decideId(\''+r.id+'\',\'Rejected\')">Reject</button>':stP(r.st))+'</span></div>'}).join('')||'<div class="mut">No requests.</div>';
+ $('sReq').innerHTML=REQS.filter(function(r){return getC(r.cid).sf==ME_STAFF}).map(function(r){return '<div class="row"><span>'+line(r)+(r.st=='Accepted'?'<br><b>Action: '+ACT[r.type]+'</b>':'')+'</span><span>'+(stP(r.st)||'<span class="pill warn">Pending</span>')+'</span></div>'}).join('')||'<div class="mut">No requests.</div>';
+ $('cReq').innerHTML=REQS.filter(function(r){return r.cid=='CUST-1042'}).map(function(r){return '<div class="row"><span><b>'+rDesc(r)+'</b>'+(r.why?'<br><span class="mut">'+r.why+'</span>':'')+'</span><span>'+(stP(r.st)||'<span class="pill warn">Waiting for admin</span>')+'</span></div>'}).join('')||'<div class="mut">No requests yet.</div>'}
+function rTog(){$('rMon').style.display=$('rType').value=='Hold'?'block':'none'}
+$('cPay').innerHTML=payH(getC('CUST-1042'),true);rTog();reqR();nRender();
+REQS.push({cid:'CUST-1049',type:'New installation',svc:'Wi-Fi',mon:1,why:'Add Wi-Fi at home',st:'Pending'});
+NOTIF.unshift({to:'admin',m:'New request from Bala S (CUST-1049): New installation · Wi-Fi',ch:EM});
+NOTIF.unshift({to:'staff',sf:'Suresh K',m:'Request from assigned customer Bala S: New installation · Wi-Fi – Pending admin decision',ch:'Dashboard'});
+function cStaffR(){var c=getC('CUST-1042'),t=SSTAFF.filter(function(x){return x[0]==c.sf})[0];
+ $('cStaff').innerHTML=t?'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>'+t[0]+'</b><br><span class="mut">'+c.ar+'</span></span><a class="pill ok" href="tel:'+t[2].replace(/\s/g,'')+'" style="text-decoration:none;white-space:nowrap">📞 '+t[2]+'</a></div>':'<div class="mut">Staff not assigned yet.</div>'}
+function reqH(c){var R=REQS.filter(function(r){return r.cid==c.id});return R.length?'<h3>Requests</h3>'+R.map(function(r){return '<div class="row"><span><b>'+rDesc(r)+'</b>'+(r.why?'<br><span class="mut">'+r.why+'</span>':'')+'</span>'+(stP(r.st)||'<span class="pill warn">Pending</span>')+'</div>'}).join(''):''}
+var _reqR=reqR;reqR=function(){_reqR();instR()};
+nRender=function(){var f=function(to,ok){return NOTIF.filter(function(n){return n.to==to&&ok(n)}).map(function(n){var k='',b='';
+  if(to!='admin'){if(/Pending admin/.test(n.m)){k='';b='<span class="pill warn">Pending</span>'}else if(/^Accepted|was accepted/.test(n.m)){k='nok';b='<span class="pill ok">Accepted</span>'}else if(/^Rejected|was rejected/.test(n.m)){k='nbad';b='<span class="pill bad">Rejected</span>'}}
+  return '<div class="row '+k+'"><span>'+n.m+(n.ch?'<br><span class="mut">'+n.ch+'</span>':'')+'</span><span style="text-align:right">'+b+'<br><span class="mut">'+(n.d||'Today')+'</span></span></div>'}).join('')||'<div class="mut">No notifications.</div>'};
+ $('aNotif').innerHTML=f('admin',function(){return true});$('sNotif').innerHTML=f('staff',function(n){return forMe(n)});$('cNotif').innerHTML=f('cust',function(n){return n.cid=='CUST-1042'})};
+/* ===== Registrations (demo). Kept in this browser so cabletv-welcome.html and this page share them.
+   PENDING -> APPROVED or REJECTED (admin) -> ACTIVE once installation is done. Only ACTIVE is a subscriber. */
+var REG_KEY='cabletv.regs';
+var SAMPLE_REGS=[{id:'S1',n:'Karthik M',m:'94455 22110',ar:'T. Nagar',svc:'Both',t:'B',st:'PENDING',sample:true},
+ {id:'S2',n:'Lakshmi V',m:'93344 55671',ar:'Anna Nagar',svc:'Cable TV',t:'C',st:'PENDING',sample:true},
+ {id:'S3',n:'Suresh B',m:'98400 77889',ar:'Velachery',svc:'Wi-Fi',t:'W',st:'PENDING',sample:true}];
+var REG_TXT={PENDING:'waiting for approval',APPROVED:'approved',REJECTED:'not approved',ACTIVE:'installed (subscriber)'};
+function loadRegs(){try{return JSON.parse(localStorage.getItem(REG_KEY)||'[]')}catch(e){return []}}
+function saveRegs(a){try{localStorage.setItem(REG_KEY,JSON.stringify(a))}catch(e){}}
+function allRegs(){return SAMPLE_REGS.concat(loadRegs())}
+function regSvc(t){return {C:'Cable TV',W:'Wi-Fi',B:'Both'}[t]||''}
+function regPill(st){return st=='ACTIVE'?'<span class="pill ok">Installed</span>':st=='APPROVED'?'<span class="pill ok">Approved</span>':st=='REJECTED'?'<span class="pill bad">Not approved</span>':'<span class="pill warn">Pending</span>'}
+function staffArea(){var s=STAFF.filter(function(x){return x.n==ME_STAFF})[0];return s?s.a:''}
+function normA(x){return (x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function inArea(r,a){var x=normA(r.ar),y=normA(a);return !!x&&!!y&&(x==y||(' '+x+' ').indexOf(' '+y+' ')>-1||(' '+y+' ').indexOf(' '+x+' ')>-1)}
+/* a registration reaches the demo staff if it is in their area, or if no staff owns that area yet */
+function regForStaff(r){return inArea(r,staffArea())||!STAFF.some(function(t){return inArea(r,t.a)})}
+function pendingRegs(){return allRegs().filter(function(r){return r.st=='PENDING'})}
+function approvedInArea(){return allRegs().filter(function(r){return r.st=='APPROVED'&&regForStaff(r)})}
+function regR(){
+  var P=pendingRegs();
+  $('kReg').textContent=P.length;
+  $('regList').innerHTML=P.length?P.map(function(r){return '<div class="row"><span><b>'+r.n+'</b> · '+(r.svc||regSvc(r.t))+'<br><span class="mut">'+(r.ar||'')+(r.m?' · '+r.m:'')+'</span></span><span style="white-space:nowrap"><button class="mini pill ok" onclick="regDecide(\''+r.id+'\',true)">Approve</button> <button class="mini pill bad" onclick="regDecide(\''+r.id+'\',false)">Reject</button></span></div>'}).join(''):'<div class="mut">No pending registrations.</div>'
+}
+function regDecide(id,approve){
+  var r=allRegs().filter(function(x){return x.id==id})[0];if(!r)return;
+  var note=approve?'':(prompt('Reason for not approving (optional)','')||'');
+  r.st=approve?'APPROVED':'REJECTED';if(note)r.note=note;
+  if(!r.sample){var a=loadRegs();a.forEach(function(x){if(x.id==id){x.st=r.st;if(note)x.note=note}});saveRegs(a)}
+  renderAll();
+  toast((approve?'Approved':'Not approved')+' – customer and area staff notified (demo)')
+}
+
+
+
+cStaffR();regR();reqR();nRender();
+function byId(a,b){return a.id<b.id?-1:1}
+var GN=['Aarav N','Bhuvan K','Chitra M','Deepa S','Elango P','Farah B','Gopal R','Hari V','Indira T','Jothi A','Kavin D','Latha G','Mohan C','Nila F','Omkar J','Prakash L','Qadir H','Revathi Y','Sathya W','Tamil E'];
+var GA=[],q;for(q=0;q<8;q++)GA.push('Anna Nagar');for(q=0;q<8;q++)GA.push('Velachery');for(q=0;q<4;q++)GA.push('Adyar');
+var GST=['Main Rd','Lake View','Temple St','Beach Rd'],GP={C:200,W:499,B:700},GPN={C:'Basic ₹200',W:'₹499 /month',B:'Standard ₹400'},GSV={C:'Cable TV',W:'Wi-Fi',B:'Cable TV + Wi-Fi'},TS=['C','W','B'];
+GN.forEach(function(n,i){var t=TS[i%3],p=GP[t],un=(i%3==1),sch=(i==5),two=un&&i%2==1,id='CUST-'+(1052+i),full='9'+(3000000000+(i+1)*7654321).toString().slice(1);
+ CUSTS.push({id:id,n:n,m:full.slice(0,5)+' '+full.slice(5),e:n.split(' ')[0].toLowerCase()+'@gmail.com',ad:(10+i)+', '+GST[i%4]+', '+GA[i]+', Chennai',ar:GA[i],sv:GSV[t],pl:GPN[t],o:un?p*(two?2:1):0,lp:sch?'—':un?'₹'+p+' · '+(two?'4 Oct':'4 Nov'):'₹'+p+' · '+(1+i%2)+' Dec',st:sch?'Installation scheduled':'Active',sf:'Suresh K',t:t,pd:sch?null:!un,cb:t=='W'?'':'CBL-'+(2052+i),um:un?(two?['2026-11','2026-12']:['2026-12']):[]});
+ if(!sch&&!un)PAYS[id]=[{d:'2026-12-0'+(1+i%2),a:p,m:'UPI',r:'RCT-'+(rc++)},{d:'2026-11-0'+(2+i%3),a:p,m:'UPI',r:'RCT-'+(rc++)}];
+ else if(un)PAYS[id]=[{d:two?'2026-10-04':'2026-11-04',a:p,m:'UPI',r:'RCT-'+(rc++)}]});
+function mine(){return CUSTS.filter(function(c){return c.sf==ME_STAFF}).sort(byId)}
+function instL(){return mine().filter(function(c){return /nstallation/.test(c.st)||REQS.some(function(r){return r.cid==c.id&&['New installation','Cancel installation'].indexOf(r.type)>-1})})}
+function instX(c){return '<br><span class="mut">'+c.ad+'</span><br><span class="mut">Status: '+c.st+'</span>'+REQS.filter(function(r){return r.cid==c.id&&['New installation','Cancel installation'].indexOf(r.type)>-1}).map(function(r){return '<br>• '+rDesc(r)+(r.why?' – '+r.why:'')+' — '+(r.st=='Accepted'?'<b style="color:var(--ok)">Accepted · Action: '+ACT[r.type]+'</b>':r.st=='Rejected'?'<b style="color:var(--bad)">Rejected</b>':'<b style="color:var(--warn)">Pending admin</b>')}).join('')}
+function instR(){var L=instL();$('kP').textContent=L.length+approvedInArea().length;
+ $('sInst').innerHTML=L.length?L.map(function(c){return '<div class="row" style="cursor:pointer;align-items:flex-start" onclick="showCust(\''+c.id+'\')"><span><b>'+c.n+'</b> · '+c.m+'<br><span class="mut">'+SVL[c.t]+'</span>'+instX(c)+'</span><span class="mut">View ›</span></div>'}).join(''):'<div class="mut">No pending installation requests.</div>'}
+function showK(L,crumb,title,x){fb='';XR=x;F={a:null,s:null,p:null,step:-1};$('fCrumb').textContent=crumb;showList(L,title);openM('fm')}
+
+function kPend(){var L=instL();showK(L,'Pending installation requests','Pending installations ('+L.length+')',instX)}
+LANG.ml={Customer:'ഉപഭോക്താവ്',Staff:'സ്റ്റാഫ്',Admin:'അഡ്മിൻ',Settings:'⚙ ക്രമീകരണങ്ങൾ',Language:'ഭാഷ',AutoPay:'ഓട്ടോപേ',Profile:'പ്രൊഫൈൽ',Save:'സേവ്','Change email':'ഇമെയിൽ മാറ്റുക','Change address':'വിലാസം മാറ്റുക','Change password':'പാസ്‌വേഡ് മാറ്റുക','Log out':'ലോഗ് ഔട്ട്'};
+instR();
+/* ===== Subscriber rule (admin + staff) =====
+   A customer ID alone is NOT a subscriber. A person is counted, charted and listed
+   as a customer only after installation is done (cable or Wi-Fi connection live). */
+function isSub(c){return /^Active/.test(c.st)}
+function subsAll(){return CUSTS.filter(isSub).sort(byId)}
+function subsMine(){return CUSTS.filter(function(c){return isSub(c)&&c.sf==ME_STAFF}).sort(byId)}
+var CUR_M='2026-12',TODAY='2026-12-02';   // current bill month and today (sample date)
+function paidWhere(c,f){return (PAYS[c.id]||[]).filter(function(p){return f(p.d)}).reduce(function(a,p){return a+p.a},0)}
+function collected(c){return paidWhere(c,function(d){return d.slice(0,7)==CUR_M})}
+function sumOf(L,f){return L.reduce(function(a,c){return a+f(c)},0)}
+function areasOf(L){return L.map(function(c){return c.ar}).filter(function(v,i,a){return a.indexOf(v)==i}).sort()}
+var APAL=['#4f46e5','#0ea5a4','#f08a24','#d6409f','#84a52b','#e5484d','#7c3aed','#12a37a'];
+function acol(a){return APAL[areasOf(subsAll()).indexOf(a)%APAL.length]}
+var AM={A:'c',S:'c'},DRILL={A:null,S:null};   // AM = area pie mode, DRILL = tapped slice
+/* Every pie slice maps to a test on a customer. Area slices use the area name as key. */
+var SLICE={
+ coll:['Collected this month',function(c){return collected(c)>0}],
+ pend:['Pending',function(c){return c.o>0}],
+ C:['Cable only',function(c){return c.t=='C'}],
+ W:['Wi-Fi only',function(c){return c.t=='W'}],
+ B:['Cable + Wi-Fi',function(c){return c.t=='B'}],
+ wpaid:['Wi-Fi paid',function(c){return c.t!='C'&&c.pd===true}],
+ wunpaid:['Wi-Fi not paid',function(c){return c.t!='C'&&c.pd===false}],
+ paid:['Paid',function(c){return c.pd===true}],
+ unpaid:['Not paid',function(c){return c.pd===false}]
+};
+function sliceOf(k){return SLICE[k]||[k,function(c){return c.ar==k}]}
+function setSeg(id,b){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
+
+/* Donut: slices and legend are tappable. Tap again to clear. */
+var PIE_SEEN={};
+function shade(hex,f){var n=parseInt(hex.slice(1),16),c=function(v){return Math.max(0,Math.min(255,Math.round(v*f)))};return 'rgb('+c((n>>16)&255)+','+c((n>>8)&255)+','+c(n&255)+')'}
+/* 3D donut: extruded ring, gradient shading, drop shadow. Slices and legend are tappable; the tapped slice pops out. */
+function donut(pie,dash,d,f,ctr){
+  var dr=DRILL[dash],sel=dr&&dr.pie==pie?dr.key:null,
+      items=d.filter(function(x){return x[1]>0}),tot=sumOf(items,function(x){return x[1]}),el=$(pie),
+      first=!PIE_SEEN[pie];
+  PIE_SEEN[pie]=true;
+  el.onclick=function(e){var k=e.target.closest?e.target.closest('[data-k]'):null;if(k)pickSlice(dash,pie,k.getAttribute('data-k'))};
+  if(!tot){el.innerHTML='<div class="mut">No customers in this view yet.</div>';return}
+  var R=38,CY=46,C=2*Math.PI*R,DEPTH=5,STEP=0.8,off=0,
+      s='<svg class="dn'+(first?' dn-in':'')+'" viewBox="0 0 100 104" role="img"><defs>';
+  items.forEach(function(x,i){s+='<linearGradient id="g'+pie+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+shade(x[2],1.25)+'"/><stop offset="1" stop-color="'+x[2]+'"/></linearGradient>'});
+  s+='<filter id="sh'+pie+'" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="2.5" flood-color="#000" flood-opacity=".3"/></filter></defs><g filter="url(#sh'+pie+')">';
+  items.forEach(function(x,i){
+    var l=C*x[1]/tot,start=off,mid=(start+l/2)/C*2*Math.PI-Math.PI/2,popped=sel==x[3],
+        dx=popped?Math.cos(mid)*4:0,dy=popped?Math.sin(mid)*4:0,on=!sel||popped,
+        arc=' stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-start)+'" fill="none" stroke-width="16"';
+    s+='<g class="sl'+(popped?' pop':'')+'" data-k="'+x[3]+'" style="opacity:'+(on?1:.35)+';transform:translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px)">';
+    for(var k=DEPTH;k>=1;k--){var cy=CY+k*STEP;s+='<circle cx="50" cy="'+cy+'" r="'+R+'" stroke="'+shade(x[2],.55)+'"'+arc+' transform="rotate(-90 50 '+cy+')"/>'}
+    s+='<circle cx="50" cy="'+CY+'" r="'+R+'" stroke="url(#g'+pie+i+')"'+arc+' transform="rotate(-90 50 '+CY+')"/>';
+    s+='<circle cx="50" cy="'+CY+'" r="'+R+'" stroke="transparent" stroke-width="22" fill="none" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-start)+'" transform="rotate(-90 50 '+CY+')"/>';
+    s+='</g>';off+=l;
+  });
+  s+='</g><text x="50" y="'+(CY+3)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tx)" style="pointer-events:none">'+ctr+'</text></svg><div class="lg">'
+    +items.map(function(x){var on=!sel||sel==x[3];
+      return '<div data-k="'+x[3]+'" style="cursor:pointer;opacity:'+(on?1:.45)+';font-weight:'+(sel==x[3]?700:400)+'"><i style="background:'+x[2]+'"></i>'+x[0]+': <b>'+f(x[1])+'</b> ('+Math.round(x[1]*100/tot)+'%)</div>'}).join('')+'</div>';
+  el.innerHTML=s}
+
+function areaVal(L,m){return m=='c'?L.length:m=='w'?L.filter(function(c){return c.t!='C'}).length:m=='p'?sumOf(L,collected):sumOf(L,function(c){return c.o})}
+function areaPie(pie,dash,S){
+  var m=AM[dash],money=(m=='p'||m=='d'),
+      d=areasOf(S).map(function(a){return [a,areaVal(S.filter(function(c){return c.ar==a}),m),acol(a),a]}),
+      tot=sumOf(d,function(x){return x[1]});
+  donut(pie,dash,d,money?fm:num,money?fm(tot):num(tot))}
+function areaTable(S,wifi,dash,pie){
+  var sel=DRILL[dash]&&DRILL[dash].pie==pie?DRILL[dash].key:null;
+  return '<tr><th>Area</th><th>Customers</th><th>Collected</th><th>Pending</th>'+(wifi?'<th>Wi-Fi paid / total</th>':'')+'</tr>'
+   +areasOf(S).map(function(a){var L=S.filter(function(c){return c.ar==a}),W=L.filter(function(c){return c.t!='C'});
+     return '<tr style="cursor:pointer;'+(sel==a?'background:var(--pri2)':'')+'" onclick="pickSlice(\''+dash+'\',\''+pie+'\',\''+a+'\')">'
+       +'<td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+acol(a)+'"></i> '+a+'</td>'
+       +'<td>'+L.length+'</td><td>'+fmt(sumOf(L,collected))+'</td><td>'+fmt(sumOf(L,function(c){return c.o}))+'</td>'
+       +(wifi?'<td>'+W.filter(function(c){return c.pd===true}).length+' / '+W.length+'</td>':'')+'</tr>'}).join('')}
+
+/* Tapped-slice breakdown: paid / not paid, then area-wise */
+function drillHTML(L,dr){
+  var P=L.filter(function(c){return c.pd===true}),N=L.filter(function(c){return c.pd===false});
+  return '<div class="scroll" style="margin:0 0 8px"><table style="min-width:0"><tr><th>Category</th><th>Customers</th><th>Amount</th></tr>'
+   +'<tr><td><span class="pill ok">Paid</span></td><td>'+P.length+'</td><td>'+fmt(sumOf(P,collected))+' <span class="mut">collected this month</span></td></tr>'
+   +'<tr><td><span class="pill bad">Not paid</span></td><td>'+N.length+'</td><td>'+fmt(sumOf(N,function(c){return c.o}))+' <span class="mut">outstanding</span></td></tr></table></div>'
+   +'<div class="scroll"><table><tr><th>Area</th><th>Customers</th><th>Paid</th><th>Not paid</th><th>Outstanding</th></tr>'
+   +areasOf(L).map(function(a){var X=L.filter(function(c){return c.ar==a});
+     return '<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+acol(a)+'"></i> '+a+'</td><td>'+X.length+'</td><td>'+X.filter(function(c){return c.pd===true}).length+'</td><td>'+X.filter(function(c){return c.pd===false}).length+'</td><td>'+fmt(sumOf(X,function(c){return c.o}))+'</td></tr>'}).join('')
+   +'</table></div>'}
+function custRow(c){return '<tr style="cursor:pointer" onclick="showCust(\''+c.id+'\')"><td>'+c.n+'<br><span class="mut">'+c.id+(c.cb?' · '+c.cb:'')+'</span></td><td>'+c.ar+'</td><td>'+SVL[c.t]+'</td>'
+   +'<td><span class="pill '+(c.pd===true?'ok':'bad')+'">'+(c.pd===true?'Paid':'Not paid')+'</span></td><td>'+fmt(c.o)+'</td>'
+   +'<td><button class="link" onclick="event.stopPropagation();showCust(\''+c.id+'\')">View</button></td></tr>'}
+/* Overall customer details: tapped breakdown (if any) + searchable list of subscribers */
+function listPanel(dash,S){
+  var A=dash=='A',dr=null,q=($(A?'aQ':'sQ').value||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');
+  var L=dr?S.filter(dr.test):S;
+  var V=L.filter(function(c){return !q||(c.n+' '+c.id+' '+(c.cb||'')+' '+c.ar).toLowerCase().indexOf(q)>-1||(qd&&c.m.replace(/\D/g,'').indexOf(qd)>-1)});
+  $(A?'aDrill':'sDrill').innerHTML=dr?drillHTML(L,dr):'';
+  $(A?'aHint':'sHint').style.display=dr?'none':'block';
+  $(A?'aLbl':'sLbl').innerHTML=(dr?'Showing <b>'+dr.label+'</b>':'Showing <b>all subscribers</b>')+' · '+V.length+' of '+L.length
+    +(dr?' · <button class="link" onclick="showAll(\''+dash+'\')">Show all</button>':'');
+  $(A?'aTbl':'sCust').innerHTML='<tr><th>Name</th><th>Area</th><th>Service</th><th>Status</th><th>Outstanding</th><th></th></tr>'
+    +(V.length?V.map(custRow).join(''):'<tr><td colspan="6" class="mut">No customers found.</td></tr>')}
+
+var SC={coll:'#12a37a',pend:'#f08a24',C:'#4f46e5',W:'#0ea5a4',B:'#f08a24',wpaid:'#12a37a',wunpaid:'#e5484d',paid:'#12a37a',unpaid:'#e5484d'},PM_DASH=null;
+/* Tapping a slice / legend row / area row opens this popup over the page. No scrolling away. */
+function openPM(dash,key,L,label){
+  PM_DASH=dash;
+  $('pmDot').style.background=SC[key]||acol(key);
+  $('pmT').textContent=label;
+  $('pmS').textContent=L.length+' customer'+(L.length==1?'':'s')+(dash=='A'?' · all areas':' · my areas');
+  $('pmBody').innerHTML=L.length?drillHTML(L,{label:label})+'<h3>Customers</h3>'+L.map(function(c){
+    return '<div class="pmc" onclick="showCust(\''+c.id+'\')"><span><b>'+c.n+'</b><br><span class="mut">'+c.id+' · '+c.ar+' · '+SVL[c.t]+'</span></span><span style="text-align:right"><span class="pill '+(c.pd===true?'ok':'bad')+'">'+(c.pd===true?'Paid':'Not paid')+'</span><br><span class="mut">'+fmt(c.o)+' due</span></span></div>'}).join(''):'<div class="mut">No customers in this slice.</div>';
+  $('pm').classList.add('on');$('pm').firstElementChild.scrollTop=0}
+function closePM(){$('pm').classList.remove('on');if(PM_DASH){DRILL[PM_DASH]=null;PM_DASH=null;renderAll()}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('pm').classList.contains('on')&&!document.querySelector('.modal.on'))closePM()});
+function pickSlice(dash,pie,key){
+  var s=sliceOf(key),S=dash=='A'?subsAll():subsMine();
+  DRILL[dash]={pie:pie,key:key,label:s[0],test:s[1]};
+  renderAll();                       // the tapped slice pops out behind the popup
+  openPM(dash,key,S.filter(s[1]),s[0])
+}
+function showAll(dash){DRILL[dash]=null;renderAll()}
+function renderAdmin(){
+  var S=subsAll(),cA=sumOf(S,collected),pA=sumOf(S,function(c){return c.o}),W=S.filter(function(c){return c.t!='C'});
+  $('kTot').textContent=num(S.length);
+  $('kOut').textContent=fmt(pA);
+  $('kMon').textContent=fmt(cA);
+  donut('pie1','A',[['Collected this month',cA,'#12a37a','coll'],['Pending',pA,'#f08a24','pend']],fm,fm(cA+pA));
+  donut('pie2','A',[['Cable only',S.filter(function(c){return c.t=='C'}).length,'#4f46e5','C'],
+                    ['Wi-Fi only',S.filter(function(c){return c.t=='W'}).length,'#0ea5a4','W'],
+                    ['Cable + Wi-Fi',S.filter(function(c){return c.t=='B'}).length,'#f08a24','B']],num,num(S.length));
+  donut('pie3','A',[['Wi-Fi paid',W.filter(function(c){return c.pd===true}).length,'#12a37a','wpaid'],
+                    ['Wi-Fi not paid',W.filter(function(c){return c.pd===false}).length,'#e5484d','wunpaid']],num,num(W.length));
+  areaPie('pie4','A',S);
+  $('areaTbl').innerHTML=areaTable(S,true,'A','pie4');
+  adminList();
+}
+function adminList(){
+  if(dKind=='s'){
+    $('aHint').style.display='none';$('aDrill').innerHTML='';$('aLbl').innerHTML='';
+    $('aQ').placeholder='Search staff by name or area';
+    var q=($('aQ').value||'').trim().toLowerCase();
+    $('aTbl').innerHTML='<tr><th>Name</th><th>Area</th><th>Mobile</th><th>Customers</th><th></th></tr>'
+      +SSTAFF.map(function(t,i){return {t:t,i:i}}).filter(function(x){return (x.t[0]+x.t[1]).toLowerCase().indexOf(q)>-1}).map(function(x){
+        return '<tr><td>'+x.t[0]+'</td><td>'+x.t[1]+'</td><td>'+x.t[2]+'</td><td>'+subsAll().filter(function(c){return c.sf==x.t[0]}).length+'</td><td><button class="link" onclick="showStaff('+x.i+')">View</button></td></tr>'}).join('');
+  }else{
+    $('aQ').placeholder='Search name, customer ID, area, mobile or cable ID';
+    listPanel('A',subsAll());
+  }
+}
+function renderStaff(){
+  var S=subsMine(),cA=sumOf(S,collected),pA=sumOf(S,function(c){return c.o});
+  $('kA').textContent=num(S.length);
+  $('sToday').textContent=fmt(sumOf(S,function(c){return paidWhere(c,function(d){return d==TODAY})}));
+  $('sMon').textContent=fmt(cA);
+  $('sTot').textContent=fmt(sumOf(S,function(c){return paidWhere(c,function(){return true})}));
+  donut('sp1','S',[['Collected this month',cA,'#12a37a','coll'],['Pending',pA,'#f08a24','pend']],fm,fm(cA+pA));
+  donut('sp2','S',[['Paid',S.filter(function(c){return c.pd===true}).length,'#12a37a','paid'],
+                   ['Unpaid',S.filter(function(c){return c.pd===false}).length,'#e5484d','unpaid']],num,num(S.length));
+  areaPie('sp3','S',S);
+  $('sAreaTbl').innerHTML=areaTable(S,false,'S','sp3');
+  staffList();
+}
+function staffList(){listPanel('S',subsMine())}
+function kTotal(){DRILL.A=null;renderAll();$('aDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+function kAssigned(){DRILL.S=null;renderAll();$('sDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderAll(){renderAdmin();renderStaff();regR();renderStaffRegs();instR();nRender()}
+document.querySelectorAll('#areaSeg button').forEach(function(b){b.onclick=function(){setSeg('areaSeg',b);AM.A=b.dataset.m;renderAll()}});
+document.querySelectorAll('#sAreaSeg button').forEach(function(b){b.onclick=function(){setSeg('sAreaSeg',b);AM.S=b.dataset.m;renderAll()}});
+
+/* ----- registrations: staff area list, approved -> installed, notifications ----- */
+function renderStaffRegs(){
+  var L=allRegs().filter(regForStaff);
+  $('sRegs').innerHTML=L.length?L.map(function(r){
+    return '<div class="row" style="align-items:flex-start"><span><b>'+r.n+'</b> · '+(r.svc||regSvc(r.t))+'<br><span class="mut">'+(r.ar||'')+(r.note?' · Reason: '+r.note:'')+'</span></span>'
+      +'<span style="text-align:right">'+regPill(r.st)+(r.st=='APPROVED'?'<br><button class="mini pill ok" style="margin-top:6px" onclick="markInstalled(\''+r.id+'\')">Mark installation done</button>':'')+'</span></div>'
+  }).join(''):'<div class="mut">No registrations in your area yet.</div>';
+}
+function materialize(r){
+  if(!r.cid||getC(r.cid))return;
+  var t=r.t||'C',p=GP[t],sf=(STAFF.filter(function(s){return inArea(r,s.a)})[0]||{n:'—'}).n;
+  CUSTS.push({id:r.cid,n:r.n,m:r.m,e:r.e||'',ad:r.addr||r.ad||'',ar:r.ar,sv:GSV[t],pl:GPN[t],o:p,lp:'—',st:'Active',sf:sf,t:t,pd:false,cb:t=='W'?'':'CBL-'+(2100+CUSTS.length),um:[]});
+}
+function markInstalled(id){
+  var r=allRegs().filter(function(x){return x.id==id})[0];if(!r)return;
+  if(r.sample){r.cid=r.cid||'CUST-'+(2000+SAMPLE_REGS.indexOf(r))}
+  else{var a=loadRegs();a.forEach(function(x){if(x.id==id)x.st='ACTIVE'});saveRegs(a)}
+  r.st='ACTIVE';materialize(r);renderAll();
+  toast('Installation done (demo) – customer is now counted as a subscriber');
+}
+function materializeAll(){allRegs().forEach(function(r){if(r.st=='ACTIVE')materialize(r)})}
+function nrow(t){return '<div class="row"><span>'+t+'</span><span class="mut">Today</span></div>'}
+function staffMsg(r){return r.st=='PENDING'?'New registration in your area: '+r.n+'. Waiting for admin approval.'
+  :r.st=='APPROVED'?'Registration '+r.n+' was approved by the admin. Installation can be scheduled.'
+  :r.st=='REJECTED'?'Registration '+r.n+' was not approved.':'Installation completed for '+r.n+'.'}
+function addRegNotifs(){
+  var A='',S='';
+  allRegs().forEach(function(r){
+    A+=nrow('New registration: '+r.n+' ('+(r.ar||'-')+', '+(r.svc||regSvc(r.t))+') – '+REG_TXT[r.st]+'.');
+    if(regForStaff(r))S+=nrow(staffMsg(r));
+  });
+  [['aNotif',A],['sNotif',S]].forEach(function(p){
+    if(!p[1])return;var el=$(p[0]),cur=el.innerHTML.indexOf('No notifications.')>-1?'':el.innerHTML;el.innerHTML=cur+p[1]});
+}
+var _nrBase=nRender;nRender=function(){_nrBase();addRegNotifs()};
+materializeAll();
+renderAll();
+
+
+
+/* ===== v11: requests are stored once and shared by Customer, Staff and Admin (also across browser tabs) =====
+   Before: a request lived only in this page's memory, so a new tab / reload / other screen never saw it,
+   and the staff request list was hidden. Now: one stored state, live sync, badges, and Accepted shown to everyone. */
+var RT_KEY='cabletv.rt',RT_MEM=null,
+    SEED_REQS=REQS.map(function(r,i){return {id:'q'+(i+1),cid:r.cid,type:r.type,svc:r.svc,mon:r.mon,why:r.why,st:r.st}}),
+    SEED_NOTIF=NOTIF.slice();
+function rtLoad(){try{var o=JSON.parse(localStorage.getItem(RT_KEY)||'null');if(o&&o.reqs&&o.notifs&&o.dec)return o}catch(e){}return RT_MEM||{reqs:[],dec:{},notifs:[]}}
+function rtSave(o){RT_MEM=o;try{localStorage.setItem(RT_KEY,JSON.stringify(o))}catch(e){}}
+function rtApply(){var o=rtLoad();
+  REQS.length=0;o.reqs.forEach(function(r){REQS.push(r)});
+  SEED_REQS.forEach(function(r){var c={id:r.id,cid:r.cid,type:r.type,svc:r.svc,mon:r.mon,why:r.why,st:o.dec[r.id]||r.st};REQS.push(c)});
+  NOTIF.length=0;o.notifs.concat(SEED_NOTIF).forEach(function(n){
+    var st=n.rid?reqStatus(o,n.rid):null;   // the 'request sent' notice shows the real status, not a stale 'Waiting'
+    NOTIF.push(st&&st!='Pending'?Object.assign({},n,{ch:st}):n)})}
+function reqStatus(o,id){var r=o.reqs.filter(function(x){return x.id==id})[0];if(r)return r.st;var q=SEED_REQS.filter(function(x){return x.id==id})[0];return q?(o.dec[id]||q.st):null}
+function sendReq(x){
+  var c=getC('CUST-1042'),o=rtLoad(),ts=Date.now(),id='r'+ts;
+  var r={id:id,cid:c.id,type:x.type,svc:x.svc,plan:x.plan||'',mon:x.mon||1,why:x.why||'',st:'Pending',ts:ts};
+  o.reqs.unshift(r);
+  o.notifs.unshift({id:id+'a',ts:ts,to:'admin',m:'New request from '+c.n+' ('+c.id+'): '+rDesc(r),ch:EM});
+  o.notifs.unshift({id:id+'s',ts:ts,to:'staff',sf:c.sf,m:'Request from assigned customer '+c.n+': '+rDesc(r)+' – Pending admin decision',ch:'Dashboard'});
+  o.notifs.unshift({id:id+'c',ts:ts,to:'cust',cid:c.id,rid:id,m:'Request sent to the admin: '+rDesc(r),ch:'Waiting for admin',d:'Today'});
+  rtSave(o);LAST_TS=ts;syncAll();
+  toast('Request sent – the admin and your area staff ('+c.sf+') can see it now')}
+function submitReq(){sendReq({type:$('rType').value,svc:$('rSvc').value,mon:+$('rMon').value,why:$('rWhy').value.trim()});$('rWhy').value=''}
+function applyWifi(i){var w=WIFI[i];sendReq({type:'Wi-Fi plan',svc:'Wi-Fi',plan:w[0]+' Mbps – '+fmt(w[1])+'/month'})}
+function applyCable(){var n=document.querySelectorAll('#extras input:checked').length;sendReq({type:'Cable plan',svc:'Cable',plan:PLANS[+$('planSel').value][0]+' plan'+(n?' + '+n+' extra channel'+(n>1?'s':''):'')})}
+function cancelPlan(){sendReq({type:'Cancel plan',svc:'Cable',plan:PLANS[+$('planSel').value][0]+' plan'})}
+function paintPay(){var rv=recvOf(),du=dueNow(),pd=du==0;$('payRec').textContent=fmt(rv);$('totDue').textContent=fmt(du);
+  $('dueLn').className='pill '+(pd?'ok':'warn');$('dueLn').textContent=pd?'Paid':'Unpaid';
+  $('payBtn').textContent=pd?'Paid ✓':(rv?'Pay balance '+fmt(du):'Pay Now');$('payBtn').style.opacity=pd?.6:1}
+/* My requests: small box, latest two; Show all expands the full history */
+var CR_ALL=false;
+function cReqR(){var R=REQS.filter(function(r){return r.cid=='CUST-1042'}),n=R.length,L=CR_ALL?R:R.slice(0,2);
+  $('cReqT').innerHTML=n>2?'<button class="link" style="font-size:13px" onclick="CR_ALL=!CR_ALL;cReqR()">'+(CR_ALL?'Show less':'Show all ('+n+')')+'</button>':'';
+  $('cReq').innerHTML=n?L.map(function(r){return '<div class="row"><span><b>'+rDesc(r)+'</b>'+(r.why?'<br><span class="mut">'+r.why+'</span>':'')+'</span><span>'+(stP(r.st)||'<span class="pill warn">Waiting for admin</span>')+'</span></div>'}).join(''):'<div class="mut">No requests yet.</div>';
+  $('cReq').style.maxHeight=CR_ALL?'50vh':'';$('cReq').style.overflow=CR_ALL?'auto':''}
+function decideId(id,st){
+  var o=rtLoad(),r=o.reqs.filter(function(x){return x.id==id})[0]||SEED_REQS.filter(function(x){return x.id==id})[0];
+  if(!r||reqStatus(o,id)!='Pending'){syncAll();return}
+  var c=getC(r.cid),ts=Date.now(),acc=st=='Accepted';
+  if(o.reqs.some(function(x){return x.id==id}))o.reqs.forEach(function(x){if(x.id==id)x.st=st});else o.dec[id]=st;
+  o.notifs.unshift({id:id+'ds'+ts,ts:ts,to:'staff',sf:c.sf,m:(acc?'Accepted: ':'Rejected: ')+rDesc(r)+' for '+c.n+(acc?'. Action: '+ACT[r.type]:''),ch:'Dashboard'});
+  o.notifs.unshift({id:id+'dc'+ts,ts:ts,to:'cust',cid:r.cid,m:'Your request ('+rDesc(r)+') was '+(acc?'accepted':'rejected')+' by the admin.',ch:'Dashboard'});
+  rtSave(o);LAST_TS=ts;syncAll();
+  toast('Request '+(acc?'accepted':'rejected')+' – staff and customer notified')}
+/* ----- notifications: a separate list for Admin, Staff and Customer, opened from the bell ----- */
+var LAST_TS=Date.now(),NP_ROLE=null,READ_KEY='cabletv.read',READ_MEM={};
+SEED_NOTIF.forEach(function(n,i){n.id='seed'+i});
+function readLoad(){var v=null;try{v=JSON.parse(localStorage.getItem(READ_KEY)||'null')}catch(e){}return v||READ_MEM}
+function readSave(o){READ_MEM=o;try{localStorage.setItem(READ_KEY,JSON.stringify(o))}catch(e){}}
+function roleItems(role){
+  var out=[];
+  NOTIF.forEach(function(n){
+    var ok=role=='admin'?n.to=='admin':role=='staff'?(n.to=='staff'&&(forMe(n))):(n.to=='cust'&&n.cid=='CUST-1042');
+    if(ok)out.push({id:n.id,m:n.m,ch:n.ch,d:n.d||'Today',seed:String(n.id).indexOf('seed')==0})});
+  if(role!='cust')allRegs().slice().reverse().forEach(function(r){
+    if(role=='staff'&&!regForStaff(r))return;
+    out.push({id:role=='admin'?'reg:'+r.id:'reg:'+r.id+':'+r.st,seed:!!r.sample,d:'Today',
+      m:role=='admin'?'New registration: '+r.n+' ('+(r.ar||'-')+', '+(r.svc||regSvc(r.t))+') – '+REG_TXT[r.st]+'.':staffMsg(r)})});
+  return out.filter(function(x){return !x.seed}).concat(out.filter(function(x){return x.seed}))}
+function unreadIds(role){var rd=readLoad()[role]||{};return roleItems(role).filter(function(x){return !x.seed&&!rd[x.id]}).map(function(x){return x.id})}
+function setB(id,n){var e=$(id);e.textContent=n>99?'99+':n;e.classList.toggle('on',n>0)}
+function badges(){
+  var mine=REQS.filter(function(r){var c=getC(r.cid);return r.st=='Pending'&&c&&c.sf==ME_STAFF}).length;
+  $('sReqN').textContent=mine+' pending';
+  setB('nb',unreadIds(curRole()).length)}
+function reqLine(r,role){var c=getC(r.cid);
+  return '<span>'+(role=='cust'?'<b>'+rDesc(r)+'</b>':'<b>'+c.n+'</b> · '+c.id+'<br><span class="mut">'+rDesc(r)+'</span>')+(r.why?'<br><span class="mut">'+r.why+'</span>':'')
+    +(role=='staff'&&r.st=='Accepted'?'<br><b>Action: '+ACT[r.type]+'</b>':'')+'</span>'}
+function paintNotif(){
+  var role=NP_ROLE,ids=unreadIds(role),R,html='';
+  if(role=='admin'){R=REQS.filter(function(r){return r.st=='Pending'});
+    html+='<h3>Waiting for your decision</h3>'+(R.length?R.map(function(r){return '<div class="row" style="align-items:flex-start">'+reqLine(r,role)+'<span style="white-space:nowrap"><button class="mini pill ok" onclick="decideId(\''+r.id+'\',\'Accepted\')">Accept</button> <button class="mini pill bad" onclick="decideId(\''+r.id+'\',\'Rejected\')">Reject</button></span></div>'}).join(''):'<div class="mut">No requests waiting.</div>')}
+  else{R=REQS.filter(function(r){return role=='cust'?r.cid=='CUST-1042':(getC(r.cid)||{}).sf==ME_STAFF});
+    html+='<h3>'+(role=='cust'?'My requests':'Requests from my customers')+'</h3>'+(R.length?R.map(function(r){return '<div class="row" style="align-items:flex-start">'+reqLine(r,role)+'<span>'+(stP(r.st)||'<span class="pill warn">'+(role=='cust'?'Waiting for admin':'Pending')+'</span>')+'</span></div>'}).join(''):'<div class="mut">No requests.</div>')}
+  var L=roleItems(role);
+  html+='<h3>Notifications</h3>'+(L.length?L.map(function(x){return '<div class="row" style="align-items:flex-start"><span>'+x.m+(x.ch?'<br><span class="mut">'+x.ch+'</span>':'')+'</span><span style="text-align:right">'+(ids.indexOf(x.id)>-1?'<span class="pill warn">New</span><br>':'')+'<span class="mut">'+x.d+'</span></span></div>'}).join(''):'<div class="mut">No notifications.</div>');
+  $('pmS').textContent=ids.length?ids.length+' new':'All caught up';
+  $('pmBody').innerHTML=html;
+  var rd=readLoad();rd[role]=rd[role]||{};ids.forEach(function(i){rd[role][i]=1});readSave(rd);badges()}
+function openNotif(){
+  NP_ROLE=curRole();PM_DASH=null;
+  $('pmDot').style.background='var(--pri)';$('pmDot').textContent='🔔';
+  $('pmT').textContent={admin:'Admin notifications',staff:'Staff notifications',cust:'My notifications'}[NP_ROLE];
+  paintNotif();$('pm').classList.add('on');$('pm').firstElementChild.scrollTop=0}
+var _op=openPM;openPM=function(){NP_ROLE=null;$('pmDot').textContent='●';_op.apply(null,arguments)};
+var _cp=closePM;closePM=function(){NP_ROLE=null;_cp()};
+function syncAll(){rtApply();renderAll();reqR();cStaffR();cReqR();paintPay();badges();if(NP_ROLE&&$('pm').classList.contains('on'))paintNotif()}
+var _ra=renderAll;renderAll=function(){_ra();badges()};
+document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(badges,0)})});
+/* ----- live sync: another tab / the welcome page changed something ----- */
+window.addEventListener('storage',function(e){
+  if(e.key!=RT_KEY&&e.key!=REG_KEY)return;
+  var before=LAST_TS;syncAll();
+  var role=curRole(),want={admin:'admin',staff:'staff',cust:'cust'}[role];
+  var fresh=rtLoad().notifs.filter(function(n){return n.ts>before&&n.to==want});
+  if(fresh.length){LAST_TS=Math.max.apply(null,fresh.map(function(n){return n.ts}));toast('🔔 '+fresh[0].m)}
+  else if(e.key==REG_KEY&&role!='cust')toast('🔔 New registration received')});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)syncAll()});
+syncAll();
+
+var t;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(t);t=setTimeout(function(){e.classList.remove('show')},2200)}
+
+/* pay sheet: one QR code + screenshot upload. The amount decides Paid / Unpaid. */
+var DUE=1300,SHOT_KEY='cabletv.shots';
+function payKey(){return SESSION&&SESSION.role=='customer'?SESSION.username:'demo'}
+function recvOf(){var P=rtLoad().pays||{};return (P[payKey()]||{}).a||0}
+function dueNow(){return Math.max(0,DUE-recvOf())}
+function openPay(){if(!dueNow()){toast('Already paid');return}$('payT').textContent='Pay '+fmt(dueNow());$('qrAmt').textContent=fmt(dueNow());$('payM').classList.add('on')}
+function closePay(){$('payM').classList.remove('on')}
+function openShot(){$('shA').value='';$('shF').value='';$('shImg').style.display='none';$('shE').textContent='';$('shAdd').textContent='Add file';$('payS').classList.add('on')}
+function closeShot(){$('payS').classList.remove('on')}
+function shotPrev(i){var f=i.files[0];if(!f)return;$('shAdd').textContent=f.name.slice(0,28);var r=new FileReader();r.onload=function(){$('shImg').src=r.result;$('shImg').style.display='block'};r.readAsDataURL(f)}
+function shrink(f,cb){var r=new FileReader();r.onerror=function(){cb(null)};r.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.src=r.result};r.readAsDataURL(f)}
+function shotGo(){var e=$('shE'),a=Math.round(+$('shA').value),f=$('shF').files[0];
+  if(!(a>0)){e.textContent='Enter the amount you paid.';return}
+  if(!f||!/^image\//.test(f.type)){e.textContent='Add your payment screenshot (an image).';return}
+  if(f.size>10e6){e.textContent='Image is too large. Use a screenshot under 10 MB.';return}
+  shrink(f,function(img){if(!img){e.textContent='Could not read this image. Try another screenshot.';return}
+    var o=rtLoad(),ts=Date.now(),pc=getC('CUST-1042'),rc='RCT-'+String(ts).slice(-6),pr=SESSION&&SESSION.profile,k=payKey();
+    o.pays=o.pays||{};var py=o.pays[k]=o.pays[k]||{a:0};py.a+=a;if(pr)py.m=String(pr.mobile||'');
+    var left=Math.max(0,DUE-py.a),full=left==0,who=pr?pr.name+' ('+SESSION.username+')':pc.n+' ('+pc.id+')',ar=pr&&pr.ar?pr.ar:'';
+    try{var sh=JSON.parse(localStorage.getItem(SHOT_KEY)||'[]');sh.push({ts:ts,who:who,a:a,img:img});localStorage.setItem(SHOT_KEY,JSON.stringify(sh.slice(-5)))}catch(x){}
+    var st=full?'Status: Paid.':'Status: Unpaid, '+fmt(left)+' still due.',pm='Payment screenshot from '+who+(ar?' · area '+ar:'')+': '+fmt(a)+' paid. '+st+(full?' Receipt '+rc+'.':'');
+    o.notifs.unshift({id:'p'+ts+'a',ts:ts,to:'admin',m:pm,ch:'Dashboard'});
+    o.notifs.unshift({id:'p'+ts+'s',ts:ts,to:'staff',sf:pr?undefined:pc.sf,area:pr?(ar||'-'):undefined,m:pm,ch:'Dashboard'});
+    o.notifs.unshift({id:'p'+ts,ts:ts,to:'cust',cid:pc.id,m:full?'Payment received: '+fmt(a)+'. Status: Paid. Receipt '+rc+'. Thank you!':'Payment received: '+fmt(a)+'. Status: Unpaid, '+fmt(left)+' still due.',ch:'Dashboard',d:'Today'});
+    rtSave(o);LAST_TS=ts;closeShot();closePay();syncAll();toast(full?'Payment submitted – status: Paid':'Payment submitted – status: Unpaid, '+fmt(left)+' due')})}
+function applyPaid(){var P=rtLoad().pays||{};Object.keys(P).forEach(function(k){var id=k=='demo'?'CUST-1042':null;if(!id&&P[k].m){var c=CUSTS.filter(function(x){return x.m.replace(/\D/g,'')==P[k].m})[0];if(c)id=c.id}if(id)patch(id,{pd:P[k].a>=DUE})})}
+var _rtA=rtApply;rtApply=function(){_rtA();applyPaid()};
+document.addEventListener('keydown',function(ev){if(ev.key=='Escape'){closePay();closeShot()}});
+/* soft 3D tilt on cards (mouse only) */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('pointermove',function(ev){
+  var c=ev.target.closest&&ev.target.closest('.card:not(.kpi)');if(!c||c.closest('.modal,.pm'))return;var r=c.getBoundingClientRect();if(r.height>380)return;
+  c.style.setProperty('--ry',(((ev.clientX-r.left)/r.width-.5)*5).toFixed(2)+'deg');c.style.setProperty('--rx',(-((ev.clientY-r.top)/r.height-.5)*5).toFixed(2)+'deg')});
+document.addEventListener('pointerout',function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c&&!c.contains(ev.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+/* installation: optional. Nobody is notified until the customer sends these details. */
+var SESSION=null,TM={'Cable TV':'C','Wi-Fi':'W','Both':'B'};
+function sendInst(){var pr=SESSION&&SESSION.profile;if(!pr){toast('Sign in as a customer first');return}
+  var ad=$('iAddr').value.trim();if(ad.length<8){toast('Enter the full installation address');return}
+  var a=loadRegs();if(a.some(function(r){return r.m==pr.mobile&&(r.st=='PENDING'||r.st=='APPROVED')})){toast('Your installation request is already with the admin');return}
+  var sv=$('iSvc').value;a.push({id:'REG-'+Date.now(),cid:'CUST-'+(2101+a.length),n:pr.name,m:pr.mobile,e:pr.email,ad:pr.ad||ad,addr:ad+($('iLm').value.trim()?' ('+$('iLm').value.trim()+')':''),ar:pr.ar||'',svc:sv,t:TM[sv]||'C',st:'PENDING',at:new Date().toISOString().slice(0,10)});
+  saveRegs(a);$('iAddr').value=$('iLm').value='';renderAll();toast('Installation details sent – the admin and area staff are notified')}
+function applyRole(me){var hide=function(v){var b=document.querySelector('#tabs button[data-v="'+v+'"]');if(b)b.style.display='none'},go=function(v){document.querySelector('#tabs button[data-v="'+v+'"]').click()};
+  if(me.role=='customer'){hide('staff');hide('admin')}
+  else if(me.role=='staff'){var pf=me.profile||{};ME_STAFF=pf.name||me.username;NAMES.staff=ME_STAFF;addStaffRow({name:ME_STAFF,area:pf.area||'',mobile:pf.mobile||''});hide('cust');hide('admin');go('staff');staffR();renderAll()}
+  else if(me.role=='admin'){hide('cust');go('admin');
+    fetch('/api/staff').then(function(r){return r.json()}).then(function(j){(j.staff||[]).forEach(addStaffRow);staffR();renderAll()}).catch(function(){})}}
+function loadSubs(){fetch('/api/subscribers').then(function(r){return r.json()}).then(function(j){var have={};CUSTS.forEach(function(c){have[c.id]=1});
+  (j.subs||[]).forEach(function(x){if(have[x.id])return;CUSTS.push({id:x.id,n:x.n,m:x.m,e:x.e,ad:x.ad,ar:x.ar,sv:GSV[x.t],pl:GPN[x.t],o:x.o,lp:x.lp,st:'Active',sf:x.sf,t:x.t,pd:x.pd,cb:x.cb,um:x.um});PAYS[x.id]=x.p.map(function(q){return {d:q[0],a:q[1],m:'UPI',r:'RCT-'+(rc++)}})});renderAll()}).catch(function(){})}
+fetch('/api/me').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(me){SESSION=me;applyRole(me);$('gate').style.display='none';if(me.role!='customer')loadSubs()})
+ .catch(function(c){if(typeof c=='number')location.replace('cabletv-welcome.html');else $('gate').textContent='Server not running. Run node backend/server.js (or double-click start.bat), then open http://localhost:3000'});
+</script>
+</body>
+</html>
